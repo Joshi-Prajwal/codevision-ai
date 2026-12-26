@@ -32,6 +32,22 @@ test("the blame gutter shows commits and authors, with who, when and the message
   await expect(page.locator(".monaco-editor .line-numbers").filter({ hasText: /^[0-9a-f]{7} / })).toHaveCount(0);
 });
 
+test("the commit card stays open under the pointer when the editor redraws the line the pointer came from", async ({ page }) => {
+  await openFile(page);
+  await page.getByRole("button", { name: "Blame", exact: true }).click();
+  await page.locator(".monaco-editor .line-numbers").filter({ hasText: /^[0-9a-f]{7} \w+/ }).first().hover();
+  const card = page.getByRole("dialog", { name: /^Commit [0-9a-f]{7}$/ });
+  await expect(card).toBeVisible();
+  const b = (await card.boundingBox())!;
+  const text = (await page.locator(".view-line span span").first().boundingBox())!;
+  await page.mouse.move(text.x + 10, text.y + text.height / 2); // off the line number, over the code: the card is about to hide
+  // Redrawn as Monaco does it, so no pointerout comes from the old spans (see finding-card.spec.ts).
+  await page.evaluate(() => document.querySelectorAll(".view-line").forEach((line) => line.replaceChildren(...[...line.childNodes].map((n) => n.cloneNode(true)))));
+  await page.mouse.move(b.x + 60, b.y + 20);
+  await page.waitForTimeout(700); // longer than the hide delay
+  await expect(card).toBeVisible();
+});
+
 test("line history lists the commits that changed the lines, each opening its diff, by keyboard", async ({ page }) => {
   await openFile(page);
   const history = page.getByRole("button", { name: /^Line history/ });
