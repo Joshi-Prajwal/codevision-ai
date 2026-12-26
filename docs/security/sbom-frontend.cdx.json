@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:18dbaa63-3038-4abf-97c6-adf80a2ce60e",
+  "serialNumber": "urn:uuid:1f0a21d9-aa80-4bca-8a02-1961110e8606",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T20:59:21.041Z",
+    "timestamp": "2026-12-26T03:21:40.186Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -31,7 +31,12 @@
           "value": "true"
         }
       ],
-      "externalReferences": []
+      "externalReferences": [],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ]
     }
   },
   "components": [
@@ -1818,23 +1823,23 @@
       ]
     },
     {
-      "bom-ref": "lucide-react@1.71.0",
+      "bom-ref": "lucide-react@1.95.0",
       "type": "library",
       "name": "lucide-react",
-      "version": "1.71.0",
+      "version": "1.95.0",
       "scope": "required",
-      "purl": "pkg:npm/lucide-react@1.71.0",
+      "purl": "pkg:npm/lucide-react@1.95.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.71.0.tgz"
+          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.95.0.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "f18b6f17e6ea4ff10ca805d4ee45af61d46ef9357d8f8912d5e212ec86cdd63d59d4382ea5bad32f49c323281daa00434c3ec024f3fad3b55d560cc34daaf8cc"
+          "content": "7cf835766e1d4891f47717e33d29b4f0a7c05d6c4e9b8a7fb94240062378bac8377d8b9e543ee9324a7b9ddb478a0bfce1a2864934059e974de357fc70fd017e"
         }
       ],
       "licenses": [
@@ -2070,23 +2075,23 @@
       ]
     },
     {
-      "bom-ref": "react-resizable-panels@4.13.3",
+      "bom-ref": "react-resizable-panels@4.28.0",
       "type": "library",
       "name": "react-resizable-panels",
-      "version": "4.13.3",
+      "version": "4.28.0",
       "scope": "required",
-      "purl": "pkg:npm/react-resizable-panels@4.13.3",
+      "purl": "pkg:npm/react-resizable-panels@4.28.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/react-resizable-panels/-/react-resizable-panels-4.13.3.tgz"
+          "url": "https://registry.npmjs.org/react-resizable-panels/-/react-resizable-panels-4.28.0.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "938d6ce273fc2178868e7b28f13b192f3a116eec416fa6ee4c950eac55ab62999b5783c61f918760cd91bcd596051209e9ef99c657f79bd4ee6e4f15a0f53d5b"
+          "content": "4f7631a94cfb47c8b36eab7c056ae5a323aeec742a8e8b691824ccd583a56bee59b377662e4f376594bc25c8834fe70c60df5528a83a5617d26fa30205df4305"
         }
       ],
       "licenses": [
@@ -2322,23 +2327,23 @@
       ]
     },
     {
-      "bom-ref": "zustand@5.1.0",
+      "bom-ref": "zustand@5.1.1",
       "type": "library",
       "name": "zustand",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "scope": "required",
-      "purl": "pkg:npm/zustand@5.1.0",
+      "purl": "pkg:npm/zustand@5.1.1",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz"
+          "url": "https://registry.npmjs.org/zustand/-/zustand-5.1.1.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "72225994fe3c3353d341b550abcd421951711d32e964dac58caab08ed094df8016b974d94ff8eb177a7df9f23ce027f579208c2daa71a81cbf48d4dfc0e06ea8"
+          "content": "80569039903dd9b17b71d877cdd88beba5eeded5cfaa2493cc299005462a1b0c0e684517fa484ac897d8e2649ab883ae6767c9edfd36ae85931811706b96b472"
         }
       ],
       "licenses": [
@@ -2357,13 +2362,13 @@
         "@monaco-editor/react@4.7.0",
         "@xterm/xterm@6.0.0",
         "cmdk@1.1.1",
-        "lucide-react@1.71.0",
+        "lucide-react@1.95.0",
         "monaco-editor@0.58.0",
         "next@16.4.6",
         "react@19.2.8",
         "react-dom@19.2.8",
-        "react-resizable-panels@4.13.3",
-        "zustand@5.1.0"
+        "react-resizable-panels@4.28.0",
+        "zustand@5.1.1"
       ]
     },
     {
@@ -2732,7 +2737,7 @@
       "dependsOn": []
     },
     {
-      "ref": "lucide-react@1.71.0",
+      "ref": "lucide-react@1.95.0",
       "dependsOn": [
         "react@19.2.8"
       ]
@@ -2802,7 +2807,7 @@
       ]
     },
     {
-      "ref": "react-resizable-panels@4.13.3",
+      "ref": "react-resizable-panels@4.28.0",
       "dependsOn": [
         "react@19.2.8",
         "react-dom@19.2.8"
@@ -2880,7 +2885,7 @@
       ]
     },
     {
-      "ref": "zustand@5.1.0",
+      "ref": "zustand@5.1.1",
       "dependsOn": [
         "react@19.2.8"
       ]

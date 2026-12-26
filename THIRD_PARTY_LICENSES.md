@@ -85,7 +85,7 @@ Development tools are left out: they don't ship.
 | [detect-node-es](https://www.npmjs.com/package/detect-node-es) | 1.1.0 | MIT |
 | [dompurify](https://www.npmjs.com/package/dompurify) | 3.5.2 | (MPL-2.0 OR Apache-2.0) |
 | [get-nonce](https://www.npmjs.com/package/get-nonce) | 1.0.1 | MIT |
-| [lucide-react](https://www.npmjs.com/package/lucide-react) | 1.71.0 | ISC |
+| [lucide-react](https://www.npmjs.com/package/lucide-react) | 1.95.0 | ISC |
 | [marked](https://www.npmjs.com/package/marked) | 14.0.0 | MIT |
 | [monaco-editor](https://www.npmjs.com/package/monaco-editor) | 0.58.0 | MIT |
 | [nanoid](https://www.npmjs.com/package/nanoid) | 3.3.19 | MIT |
@@ -96,7 +96,7 @@ Development tools are left out: they don't ship.
 | [react-dom](https://www.npmjs.com/package/react-dom) | 19.2.8 | MIT |
 | [react-remove-scroll](https://www.npmjs.com/package/react-remove-scroll) | 2.7.2 | MIT |
 | [react-remove-scroll-bar](https://www.npmjs.com/package/react-remove-scroll-bar) | 2.3.8 | MIT |
-| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels) | 4.13.3 | MIT |
+| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels) | 4.28.0 | MIT |
 | [react-style-singleton](https://www.npmjs.com/package/react-style-singleton) | 2.2.3 | MIT |
 | [scheduler](https://www.npmjs.com/package/scheduler) | 0.27.0 | MIT |
 | [semver](https://www.npmjs.com/package/semver) | 7.8.6 | ISC (platform-specific) |
@@ -107,7 +107,7 @@ Development tools are left out: they don't ship.
 | [tslib](https://www.npmjs.com/package/tslib) | 2.8.1 | 0BSD |
 | [use-callback-ref](https://www.npmjs.com/package/use-callback-ref) | 1.3.3 | MIT |
 | [use-sidecar](https://www.npmjs.com/package/use-sidecar) | 1.1.3 | MIT |
-| [zustand](https://www.npmjs.com/package/zustand) | 5.1.0 | MIT |
+| [zustand](https://www.npmjs.com/package/zustand) | 5.1.1 | MIT |
 
 ## API and worker (Python, 56 packages)
 
