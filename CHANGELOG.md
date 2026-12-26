@@ -2,7 +2,7 @@
 
 Notable changes to CodeVision.ai. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.2]
 
 ### Fixed
 
@@ -61,5 +61,6 @@ The first public release.
 - Runs on Windows for development with one script (`dev.ps1`). An example single-server deployment is in `deploy/`.
 - Limits you should know about are in [docs/known-limits.md](docs/known-limits.md).
 
+[1.0.2]: https://github.com/Joshi-Prajwal/codevision-ai/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Joshi-Prajwal/codevision-ai/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Joshi-Prajwal/codevision-ai/releases/tag/v1.0.0
