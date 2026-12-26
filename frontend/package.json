@@ -1,0 +1,47 @@
+{
+  "name": "codevision-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "predev": "node scripts/copy-monaco.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-monaco.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check.mts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/live-bundle.mts",
+    "settings:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/settings.mts --write",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:e2e:prod": "playwright test -c playwright.prod.config.ts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/live-bundle.mts --control .next-e2e-prod",
+    "test:e2e:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/live-bundle.mts && playwright test -c playwright.live.config.ts"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@xterm/xterm": "^6.0.0",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.71.0",
+    "monaco-editor": "0.58.0",
+    "next": "16.4.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-resizable-panels": "^4.13.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "dompurify": "3.5.2"
+  }
+}

@@ -1,0 +1,19 @@
+# Secret scan settings (CI: .github/workflows/ci.yml). gitleaks' default rules, plus one allowlist: the backend test
+# suite holds made-up keys on purpose (fake AWS, Stripe and provider keys) to prove they are masked before anything
+# leaves. Anything that looks like a key anywhere else fails the scan.
+#
+# Two vendored files (engines/strix/src, kept unchanged, see engines/strix/VENDORED.md) are allowed by exact path:
+# Strix's telemetry module holds the analytics service's public client id (a write-only id published in every copy of
+# Strix; CodeVision runs Strix with telemetry off), and one of its skill documents is prose the generic rule misreads.
+title = "CodeVision.ai secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Made-up keys in the backend tests and their fixtures; two vendored Strix files (see above)"
+paths = [
+  '''^backend/tests/''',
+  '''^engines/strix/src/strix/telemetry/posthog\.py$''',
+  '''^engines/strix/src/strix/skills/technologies/grafana_prometheus\.md$''',
+]

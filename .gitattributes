@@ -1,0 +1,2 @@
+# Engine images are built on Linux: keep LF so shell scripts and configs work in the container.
+engines/** text=auto eol=lf

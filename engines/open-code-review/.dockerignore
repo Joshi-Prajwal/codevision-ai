@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!LICENSE
+!src
+**/.env*
+**/*.pem
+**/*.key

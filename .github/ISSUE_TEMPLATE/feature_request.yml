@@ -1,0 +1,30 @@
+name: Recommendation (needs approval)
+description: Propose something the documents don't describe yet.
+labels: [recommendation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CodeVision.ai builds only what its documents describe ([docs/00-PROJECT-RULES.md](https://github.com/Joshi-Prajwal/codevision-ai/blob/main/docs/00-PROJECT-RULES.md),
+        rule 9). New ideas are welcome as a **RECOMMENDATION — NEEDS APPROVAL** and are built only once approved.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who runs into it, and what they can't do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: RECOMMENDATION — NEEDS APPROVAL
+      description: What you propose, kept as small as possible.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project rules
+      options:
+        - label: It needs no password sign-in, names no AI model or provider, adds no API-key field, and never edits code without approval.
+          required: true

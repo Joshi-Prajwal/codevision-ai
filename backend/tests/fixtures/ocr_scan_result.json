@@ -1,0 +1,102 @@
+{
+  "status": "success",
+  "llm": {"provider": "custom", "model": "fixture-model"},
+  "summary": {
+    "files_reviewed": 2,
+    "comments": 10,
+    "total_tokens": 41210,
+    "input_tokens": 36877,
+    "output_tokens": 4333,
+    "elapsed": "48.2s"
+  },
+  "tool_calls": {"total": 9, "by_tool": {"file_read": 4, "code_search": 3, "code_comment": 2}, "failure": 0, "failure_by_tool": {}, "failure_details": []},
+  "comments": [
+    {
+      "path": "src/app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "category": "security",
+      "severity": "high",
+      "content": "SQL query is built with an f-string from `user_id`. An attacker who controls `user_id` can change the query; use a parameterised query instead.",
+      "existing_code": "    cur.execute(f\"SELECT * FROM users WHERE id = {user_id}\")",
+      "suggestion_code": "    cur.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))",
+      "thinking": "The value flows straight from the function argument into the SQL text. sqlite3 supports placeholders, so there is no reason to interpolate."
+    },
+    {
+      "path": "src/app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "category": "security",
+      "severity": "medium",
+      "content": "Possible SQL injection in `get_user`.",
+      "existing_code": "    cur.execute(f\"SELECT * FROM users WHERE id = {user_id}\")"
+    },
+    {
+      "path": "./src/util.js",
+      "start_line": 1,
+      "end_line": 3,
+      "category": "bug",
+      "severity": "medium",
+      "content": "`JSON.parse` throws on malformed input and the exception is not handled, so one bad payload crashes the caller. Wrap it in try/catch and return a clear error.",
+      "suggestion_code": "export function parse(input) {\n  try {\n    return JSON.parse(input);\n  } catch (e) {\n    throw new Error(`invalid JSON: ${e.message}`);\n  }\n}"
+    },
+    {
+      "path": "src/app.py",
+      "start_line": 13,
+      "end_line": 14,
+      "category": "performance",
+      "severity": "low",
+      "content": "Indexing with `range(len(items))` is slower and harder to read than iterating directly. Consider `sum(items)`.",
+      "suggestion_code": "    return sum(items)"
+    },
+    {
+      "path": "src/app.py",
+      "start_line": 18,
+      "end_line": 18,
+      "category": "maintainability",
+      "severity": "low",
+      "content": "`close` ignores its argument and does nothing, so callers believe the connection was closed. Call `conn.close()` or remove the function."
+    },
+    {
+      "path": "src/app.py",
+      "start_line": 1,
+      "end_line": 1,
+      "category": "style",
+      "severity": "low",
+      "content": "`os` is imported but never used."
+    },
+    {
+      "path": "src/app.py",
+      "start_line": 4,
+      "end_line": 4,
+      "category": "security",
+      "severity": "critical",
+      "content": "A live payment key sk_live_0123456789abcdefgh is hard-coded in the source. Move it to an environment variable and rotate it."
+    },
+    {
+      "path": "src/missing.py",
+      "start_line": 3,
+      "end_line": 3,
+      "category": "bug",
+      "severity": "high",
+      "content": "This file does not exist in the repository, so the comment must be dropped."
+    },
+    {
+      "path": "src/util.js",
+      "start_line": 40,
+      "end_line": 42,
+      "category": "bug",
+      "severity": "high",
+      "content": "Lines out of range must be dropped."
+    },
+    {
+      "path": "../../etc/passwd",
+      "start_line": 1,
+      "end_line": 1,
+      "category": "bug",
+      "severity": "high",
+      "content": "A path outside the repository must be dropped."
+    }
+  ],
+  "warnings": [{"type": "tool_failure", "file": "src/util.js", "message": "code_search returned no results"}]
+}

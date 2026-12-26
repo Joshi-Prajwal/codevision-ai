@@ -1,0 +1,1140 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   CodeVision.ai design tokens — the ONLY place raw colours live.
+   :root holds the dark theme (graphite), <html data-theme="light"> the light one (paper); the theme follows the system
+   unless the person chose one (layout.tsx). Colour roles: the action blue (--accent) is for actions and selection only,
+   with white labels; --link is for links; --focus for the focus ring; status is never blue. Every pair is checked by
+   scripts/glass-contrast.mts (`npm run check`), with and without Increase Contrast.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #1d1d1f;
+  --surface: #252527;
+  --elevated: #2a2a2c;
+  /* Content cards (Apple's grouped background): solid at every glass level, with one soft elevation. */
+  --grouped: #252527;
+  --border: #424245;
+  --hover: #2d2d30;
+  --active: #38383b;
+  --border-strong: #545458;
+  --border-stronger: #6c6c70;
+  --sunken: #18181a;
+  --canvas: #141416;
+
+  /* Text */
+  --text: #f5f5f7;
+  --text-muted: #a8a8ad;
+  --text-dim: #98989d;
+
+  /* Roles: one action blue (fills, selection, indicators) with white labels; links; the focus ring. */
+  --accent: #0071e3;
+  --accent-strong: #0062c4;
+  --on-accent: #ffffff;
+  --link: #419fff;
+  --focus: #2997ff;
+  --focus-width: 2px;
+  --ai: #b992ff;
+
+  /* Inverse surface (light button on dark, e.g. "Continue with Google") */
+  --inverse: #eceef2;
+  --inverse-hover: #ffffff;
+  --inverse-border: #eceef2;
+  --on-inverse: #1b1c1f;
+
+  /* Language dots */
+  --lang-go: #4fc1ff;
+  --lang-python: #e5c07b;
+  --lang-rust: #f5872b;
+  --lang-typescript: #4f8cff;
+  --lang-javascript: #e5c07b;
+  --lang-hcl: #9a9ea8;
+  --lang-shell: #6c707a;
+  --lang-css: #4fc1ff;
+  --lang-sql: #9a9ea8;
+  --lang-other: #9a9ea8;
+
+  /* Health score (low band is red-orange, between error and warning) */
+  --score-risk: #f3683b;
+
+  /* Switch knob */
+  --knob: #ffffff;
+
+  /* Syntax (editor previews; Monaco theme later) */
+  --syntax-keyword: #4fc1ff;
+  --syntax-string: #e5c07b;
+  --syntax-comment: #6c707a;
+  --syntax-number: #d19a66;
+  --syntax-function: #e5c07b;
+  --syntax-type: #4f8cff;
+  --line-highlight: rgb(255 255 255 / 0.035);
+
+  /* Status */
+  --success: #40bb51;
+  --success-strong: #35a045;
+  --on-success: #0d1a10;
+  --warning: #f5872b;
+  --error: #f59090;
+  /* Info is teal, clearly apart from the action blue (status is never blue). */
+  --info: #40c8e0;
+
+  /* Severity */
+  --sev-critical: #f58282;
+  --sev-high: #f5872b;
+  --sev-medium: #e5c07b;
+  --sev-low: #40c8e0;
+  --sev-info: #a8a8ad;
+
+  /* Evidence tiers */
+  --ev-deterministic: #aeb3bd;
+  --ev-ai: #b992ff;
+  --ev-validated: #40bb51;
+
+  /* Glass — floating surfaces only (login card, command palette, modals) */
+  --glass-bg: rgb(35 36 39 / 0.62);
+  --glass-dialog: rgb(38 39 43 / 0.94);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-highlight: rgb(255 255 255 / 0.04);
+  --scrim: rgb(12 13 15 / 0.62);
+  /* The product tour: the dim around the spotlight (no blur), lighter over an open dialog so it stays readable. */
+  --tour-dim: rgb(8 9 11 / 0.52);
+  --tour-dim-soft: rgb(8 9 11 / 0.26);
+  --grid-line: rgb(255 255 255 / 0.028);
+
+  /* ── Glass ──────────────────────────────────────────────────
+     --glass-level is 0 to 1 and comes from Settings → Appearance → Glass effect (lib/glass.ts sets it on <html>); 0 is fully
+     solid: no blur, no transparency. A glass surface is its tint at an opacity that falls from 1 (level 0) to --glass-min-*
+     (level 1), with a backdrop blur that grows with the level. The minimums are the lowest opacities at which every text
+     colour still reaches WCAG AA over the worst backdrop that can sit behind that surface (scripts/glass-contrast.mts
+     computes them, `npm run check` enforces them, docs/glass.md explains them). */
+  --glass-level: 0.4;
+  --glass-min-base: 0.70;
+  --glass-min-overlay: 0.84;
+  --glass-min-popover: 0.94;
+  --glass-solid-base: var(--surface);
+  --glass-solid-overlay: var(--elevated);
+  --glass-solid-popover: var(--elevated);
+  --glass-tint-base: var(--bg); /* docked bars stay quiet: they move toward the page, not a tinted fill */
+  --glass-tint-overlay: var(--surface);
+  --glass-tint-popover: var(--surface);
+  --glass-blur-overlay: 24px;
+  --glass-blur-popover: 24px;
+  /* The calm backdrop: two soft glows over --bg, only behind Home, sign-in, terms, onboarding, the 404 and page-level empty
+     states (data-glow on <html>), at half of --glass-level. */
+  --backdrop-a: #0e1a3d;
+  --backdrop-b: #1d0f3a;
+  /* The sign-in colour field (two slow glows, transform only; see .color-field). */
+  --field-a: color-mix(in srgb, var(--accent) 30%, transparent);
+  --field-b: color-mix(in srgb, var(--ai) 24%, transparent);
+  /* Floating glass (overlay, popover): the light catching its top-left edge, and the soft shade inside its lower edge. */
+  --glass-light: rgb(255 255 255 / 0.22);
+  --glass-inner: rgb(0 0 0 / 0.35);
+  /* Hairline border and inner top highlight, each at --glass-level of the strength given here. */
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --glass-shine: rgb(255 255 255 / 0.09);
+
+  /* Shadows */
+  --sh-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  /* Content cards: one soft elevation, no glass. */
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.24), 0 0 0 1px rgb(255 255 255 / 0.02);
+  --sh-md: 0 8px 24px rgb(0 0 0 / 0.35);
+  --sh-lg: 0 24px 64px rgb(0 0 0 / 0.45);
+
+  /* Third-party brand marks (sign-in buttons only) */
+  --brand-google-blue: #4285f4;
+  --brand-google-green: #34a853;
+  --brand-google-yellow: #fbbc05;
+  --brand-google-red: #ea4335;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --grouped: #ffffff;
+  --border: #d2d2d7;
+  --hover: #ededf0;
+  --active: #e5e5ea;
+  --border-strong: #c2c2c7;
+  --border-stronger: #a1a1a6;
+  --sunken: #f0f0f3;
+  --canvas: #e8e8ed;
+
+  --text: #1d1d1f;
+  --text-muted: #5f5f64;
+  --text-dim: #6b6b70;
+
+  --accent: #0071e3;
+  --accent-strong: #0062c4;
+  --on-accent: #ffffff;
+  --link: #0060ba;
+  --focus: #0071e3;
+  --ai: #6d3dda;
+
+  --inverse: #ffffff;
+  --inverse-hover: #f5f5f7;
+  --inverse-border: #c2c2c7;
+  --on-inverse: #1d1d1f;
+
+  --lang-go: #0a7ea4;
+  --lang-python: #9a6700;
+  --lang-rust: #bc4c00;
+  --lang-typescript: #2f6fed;
+  --lang-javascript: #9a6700;
+  --lang-hcl: #59606b;
+  --lang-shell: #8a909a;
+  --lang-css: #0969da;
+  --lang-sql: #59606b;
+  --lang-other: #59606b;
+
+  --score-risk: #c2410c;
+
+  --knob: #ffffff;
+
+  --syntax-keyword: #0550ae;
+  --syntax-string: #953800;
+  --syntax-comment: #6e7781;
+  --syntax-number: #b35900;
+  --syntax-function: #8250df;
+  --syntax-type: #6f42c1;
+  --line-highlight: rgb(16 24 40 / 0.04);
+
+  --success: #186f2f;
+  --success-strong: #116329;
+  --on-success: #ffffff;
+  --warning: #a14200;
+  --error: #ae1f28;
+  --info: #0a697a;
+
+  --sev-critical: #b81f2a;
+  --sev-high: #a14200;
+  --sev-medium: #845800;
+  --sev-low: #0a697a;
+  --sev-info: #5f5f64;
+
+  --ev-deterministic: #5f5f64;
+  --ev-ai: #6d3dda;
+  --ev-validated: #186f2f;
+
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-dialog: rgb(255 255 255 / 0.96);
+  --glass-border: rgb(16 24 40 / 0.08);
+  --glass-highlight: rgb(255 255 255 / 0.6);
+  --scrim: rgb(16 24 40 / 0.25);
+  --tour-dim: rgb(16 24 40 / 0.48);
+  --tour-dim-soft: rgb(16 24 40 / 0.2);
+  --grid-line: rgb(16 24 40 / 0.05);
+  --glass-tint-popover: var(--elevated);
+  --glass-min-base: 0.72;
+  --glass-min-overlay: 0.94;
+  --glass-min-popover: 0.92;
+  --backdrop-a: #fbfcff;
+  --backdrop-b: #fdfaff;
+  --field-a: color-mix(in srgb, var(--accent) 18%, transparent);
+  --field-b: color-mix(in srgb, var(--ai) 16%, transparent);
+  --glass-light: rgb(255 255 255 / 0.95);
+  --glass-inner: rgb(16 24 40 / 0.07);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-shine: rgb(255 255 255 / 0.9);
+
+  --sh-sm: 0 1px 2px rgb(16 24 40 / 0.06);
+  --sh-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 2px 8px rgb(16 24 40 / 0.04);
+  --sh-md: 0 8px 24px rgb(16 24 40 / 0.1);
+  --sh-lg: 0 24px 64px rgb(16 24 40 / 0.16);
+}
+
+/* Map tokens into Tailwind. Default palette is wiped so only tokens exist. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-border-strong: var(--border-strong);
+  --color-border-stronger: var(--border-stronger);
+  --color-inverse: var(--inverse);
+  --color-inverse-hover: var(--inverse-hover);
+  --color-inverse-border: var(--inverse-border);
+  --color-on-inverse: var(--on-inverse);
+  --color-lang-go: var(--lang-go);
+  --color-lang-python: var(--lang-python);
+  --color-lang-rust: var(--lang-rust);
+  --color-lang-typescript: var(--lang-typescript);
+  --color-lang-javascript: var(--lang-javascript);
+  --color-lang-hcl: var(--lang-hcl);
+  --color-lang-shell: var(--lang-shell);
+  --color-lang-css: var(--lang-css);
+  --color-lang-sql: var(--lang-sql);
+  --color-lang-other: var(--lang-other);
+  --color-score-risk: var(--score-risk);
+  --color-knob: var(--knob);
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-comment: var(--syntax-comment);
+  --color-sunken: var(--sunken);
+  --color-canvas: var(--canvas);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
+  --color-focus: var(--focus);
+  --color-grouped: var(--grouped);
+  --color-ai: var(--ai);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-on-success: var(--on-success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-high: var(--sev-high);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-low: var(--sev-low);
+  --color-sev-info: var(--sev-info);
+  --color-ev-deterministic: var(--ev-deterministic);
+  --color-ev-ai: var(--ev-ai);
+  --color-ev-validated: var(--ev-validated);
+  --color-glass: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-scrim: var(--scrim);
+
+  /* The system font first (SF on Apple devices; never bundled); Inter and JetBrains Mono are the fallbacks elsewhere. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", var(--font-jetbrains), monospace;
+
+  --shadow-sm: var(--sh-sm);
+  --shadow-card: var(--sh-card);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+}
+
+@theme {
+  /* Spacing: 4px base (p-1 = 4px, p-2 = 8px, …) */
+  --spacing: 4px;
+
+  /* Radius tiers: 5 badges, kbd and small marks (xs, sm) · 8 buttons and controls (md) · 10 inputs, menus, toasts (field)
+     · 16 cards and panels (lg) · 20 dialogs and sheets (xl) · pill (rounded-full) chips, segmented controls, toggles. */
+  --radius-xs: 5px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-field: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Type: the macOS text styles, in rem so text follows the browser's font-size setting (size / line-height at a 16 px
+     default). Hierarchy comes from weight, never from half-pixel steps; `npm run check` refuses any other size. Code in
+     the editor, diffs and the terminal keeps its own size (Settings → Editor → Font size). */
+  --text-*: initial;
+  --text-large-title: 1.625rem; /* 26 / 32 */
+  --text-large-title--line-height: 2rem;
+  --text-title-1: 1.375rem; /* 22 / 26 */
+  --text-title-1--line-height: 1.625rem;
+  --text-title-2: 1.0625rem; /* 17 / 22 */
+  --text-title-2--line-height: 1.375rem;
+  --text-title-3: 0.9375rem; /* 15 / 20 */
+  --text-title-3--line-height: 1.25rem;
+  --text-headline: 0.8125rem; /* 13 / 16 semibold */
+  --text-headline--line-height: 1rem;
+  --text-headline--font-weight: 600;
+  --text-body: 0.8125rem; /* 13 / 16 */
+  --text-body--line-height: 1rem;
+  --text-callout: 0.75rem; /* 12 / 15 */
+  --text-callout--line-height: 0.9375rem;
+  --text-caption: 0.6875rem; /* 11 / 14 */
+  --text-caption--line-height: 0.875rem;
+  --text-footnote: 0.625rem; /* 10 / 13: legal text only */
+  --text-footnote--line-height: 0.8125rem;
+  /* Display: only the decorative 404 numerals. */
+  --text-display: 7rem; /* 112 */
+  --text-display--line-height: 1;
+  --text-display-lg: 10rem; /* 160 */
+  --text-display-lg--line-height: 1;
+
+  /* Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Motion (docs/motion.md): 120 micro (the default), 200 controls, 280 sheets and panels, 360 at most for the one
+     signature moment. Enters ease out or spring; exits are about 70 % as long and ease in. Only transform and opacity
+     move. */
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: var(--spring);
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-shimmer: shimmer 1.4s var(--ease-out) infinite;
+  --animate-enter: enter 180ms var(--ease-out);
+  --animate-fade: fade 120ms var(--ease-out);
+  --animate-log: fade 320ms var(--ease-out); /* streamed log lines: faint fade-in */
+  --animate-rise: rise 220ms var(--ease-out) both; /* a page's first paint: fade with a 4 px rise */
+  --animate-menu: menu-in 180ms var(--spring) both; /* menus and popovers, from the trigger's edge */
+  --animate-toast: toast-in 200ms var(--spring) both;
+  --animate-evidence: evidence-in 200ms var(--ease-out) both; /* the signature moment, see .evidence-reveal */
+  --animate-pulse: pulse 1.6s ease-in-out infinite;
+  --animate-grow: grow var(--duration-sheet) var(--ease-out) both;
+  --animate-sheet: sheet-in var(--duration-sheet) var(--spring) both; /* a sheet arriving: the sign-in card */
+}
+
+:root {
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 220ms;
+  --duration-micro: 120ms;
+  --duration-control: 200ms;
+  --duration-sheet: 280ms;
+  --duration-signature: 360ms;
+  --duration-sheet-exit: 180ms;
+  /* A gentle spring (about 1 % overshoot), as linear() where supported; the cubic-bezier is its fallback. */
+  --spring: cubic-bezier(0.25, 1.05, 0.4, 1);
+
+  /* Theme-picker thumbnails: fixed samples of each theme, whichever one is active. */
+  --pv-dark-bg: #1b1c1f;
+  --pv-dark-panel: #26272b;
+  --pv-dark-line: #45474e;
+  --pv-light-bg: #eceef1;
+  --pv-light-panel: #ffffff;
+  --pv-light-line: #c9ccd3;
+
+  /* z-index scale */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+/* Bars grow from the left (scaleX, with origin-left where used). */
+@keyframes grow {
+  from { transform: scaleX(0); }
+}
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-out {
+  to { opacity: 0; transform: scale(0.96); }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes evidence-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes evidence-sweep {
+  from { opacity: 0.9; transform: scaleX(0); }
+  to { opacity: 0; transform: scaleX(1); }
+}
+@keyframes evidence-settle {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+/* The sign-in colour field: two soft glows drift slowly, back and forth (transform only, 44 s and 58 s). */
+@keyframes field-a {
+  from { transform: translate3d(-12%, -8%, 0) rotate(0deg); }
+  to { transform: translate3d(10%, 12%, 0) rotate(40deg); }
+}
+@keyframes field-b {
+  from { transform: translate3d(10%, 8%, 0) scale(1); }
+  to { transform: translate3d(-14%, -10%, 0) scale(1.15); }
+}
+/* "slide to sign in": the label breathes (opacity only, never below what keeps it readable). */
+@keyframes slide-label {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+/* A success check settles in. */
+@keyframes check-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+/* A ring's arc sweeps into place once (rotation with opacity: the stroke itself never animates). */
+@keyframes ring-in {
+  from { opacity: 0; transform: rotate(-120deg); }
+  to { opacity: 1; transform: none; }
+}
+/* The scan ring's gleam turns while the scan runs. */
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.25rem;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  /* A native select's list in the theme's own colours: a transparent select would otherwise open a white list in the dark
+     theme with its light text on it. */
+  select option,
+  select optgroup {
+    background-color: var(--elevated);
+    color: var(--text);
+  }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  /* A plain dim behind every dialog, from a token (as the tour does): no blur. */
+  dialog::backdrop {
+    background: var(--scrim);
+  }
+}
+
+@layer components {
+  svg.lucide {
+    stroke-width: 1.75;
+    flex-shrink: 0;
+  }
+  /* ── Glass primitives ───────────────────────────────────────
+     Glass is the functional layer only. Three levels, chosen by what the surface floats above: base (docked chrome: the top
+     bar, rail, sidebar and panel headers), overlay (dialogs, the command palette and the sign-in and terms sheets) and
+     popover (menus, tooltips, toasts, hover cards). Each is its tint at an opacity that falls with --glass-level, a
+     backdrop blur that grows with it, a hairline edge and an inner top highlight; the shadow belongs to the level. At level
+     0 they are the solid surfaces. Content is never glass: cards use .card (below); code, diffs, the terminal, results,
+     long text and the tour stay solid. */
+  .glass-base { --g-solid: var(--glass-solid-base); --g-tint: var(--glass-tint-base); --g-min: var(--glass-min-base); --g-blur: 0px; --g-shadow: 0 0 0 transparent; }
+  .glass-overlay { --g-solid: var(--glass-solid-overlay); --g-tint: var(--glass-tint-overlay); --g-min: var(--glass-min-overlay); --g-blur: var(--glass-blur-overlay); --g-shadow: var(--sh-lg); }
+  .glass-popover { --g-solid: var(--glass-solid-popover); --g-tint: var(--glass-tint-popover); --g-min: var(--glass-min-popover); --g-blur: var(--glass-blur-popover); --g-shadow: var(--sh-md); }
+  :is(.glass-base, .glass-overlay, .glass-popover) {
+    --g-alpha: calc(1 - var(--glass-level) * (1 - var(--g-min)));
+    background-color: color-mix(in srgb, color-mix(in srgb, var(--g-tint) calc(var(--glass-level) * 100%), var(--g-solid)) calc(var(--g-alpha) * 100%), transparent);
+    /* Any level above 0 blurs at least 8px (what the contrast model assumes), up to the surface's own maximum (24px at
+       100 %, saturate 1.4). Safari before 18 knows only the prefixed property. */
+    --g-filter: blur(calc(min(var(--glass-level) * 1000, 1) * 8px + var(--glass-level) * (var(--g-blur) - 8px))) saturate(calc(1 + var(--glass-level) * 0.4));
+    -webkit-backdrop-filter: var(--g-filter);
+    backdrop-filter: var(--g-filter);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--glass-shine) calc(var(--glass-level) * 100%), transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--glass-edge) calc(var(--glass-level) * 100%), transparent),
+      var(--g-shadow);
+  }
+  /* Docked chrome sits over the page only: nothing moves behind it, so a blur would look the same and cost a full re-blur
+     whenever anything on the page repaints (it halved the frame rate of a scrolling list). It is translucent without a
+     blur; only dialogs and popovers, which float over real content, blur what is behind them. */
+  .glass-base {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Floating glass (dialogs, sheets, menus, popovers): light catches the top-left edge and fades toward the far edge (an inner
+     edge gradient drawn with directional inset shadows, so no extra layer), with a soft shade inside the lower edge. All at the
+     level's strength: gone at 0, with Increase contrast and in forced colours. */
+  :is(.glass-overlay, .glass-popover) {
+    box-shadow:
+      inset 1px 1px 0 color-mix(in srgb, var(--glass-light) calc(var(--glass-level) * 100%), transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--glass-shine) calc(var(--glass-level) * 100%), transparent),
+      inset -1px -1px 0 color-mix(in srgb, var(--glass-edge) calc(var(--glass-level) * 50%), transparent),
+      inset 0 -12px 20px -16px color-mix(in srgb, var(--glass-inner) calc(var(--glass-level) * 100%), transparent),
+      var(--g-shadow);
+  }
+  /* Content cards (overview, Home, Security Center tiles): Apple's grouped background, solid at every glass level, with one
+     soft elevation. */
+  .card {
+    background-color: var(--grouped);
+    box-shadow: var(--sh-card);
+  }
+  /* Code and diffs inside a glass surface: the surface's own solid colour, so code never sits on translucency (outside glass,
+     --g-solid is unset and this draws nothing). */
+  .glass-solid {
+    background-color: var(--g-solid, transparent);
+  }
+  /* Fully solid (level 0, forced colours, reduced transparency, no backdrop-filter): no blur layer at all. */
+  :root[data-glass="off"] :is(.glass-base, .glass-overlay, .glass-popover) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* A dialog is the top layer: it carries its own tint and a near-solid minimum, over the page's plain dim. */
+  dialog.glass-overlay {
+    border: 1px solid var(--border);
+  }
+  /* ── Sheets: dialogs, side sheets and the command palette ──
+     Enter: scale 0.96 → 1 (a side sheet: 24 px from its edge) with opacity, 280 ms on the spring; exit 180 ms, ease in.
+     A closing dialog is inert and aria-hidden at once (Modal) and focus goes back to the opener at once: nothing waits for
+     the animation, and Esc mid-animation closes it. The dim fades with it. */
+  dialog.sheet {
+    --sheet-from: scale(0.96);
+    opacity: 0;
+    transform: var(--sheet-from);
+    transition:
+      opacity var(--duration-sheet-exit) var(--ease-in),
+      transform var(--duration-sheet-exit) var(--ease-in),
+      overlay var(--duration-sheet-exit) allow-discrete,
+      display var(--duration-sheet-exit) allow-discrete;
+  }
+  dialog.sheet.drawer {
+    --sheet-from: translateX(24px);
+  }
+  dialog.sheet[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--duration-sheet);
+    transition-timing-function: var(--ease-out), var(--spring), linear, linear;
+  }
+  @starting-style {
+    dialog.sheet[open] {
+      opacity: 0;
+      transform: var(--sheet-from);
+    }
+  }
+  dialog.sheet::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--duration-sheet-exit) var(--ease-in),
+      overlay var(--duration-sheet-exit) allow-discrete,
+      display var(--duration-sheet-exit) allow-discrete;
+  }
+  dialog.sheet[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--duration-sheet);
+  }
+  @starting-style {
+    dialog.sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  /* The command palette is drawn by Radix, which keeps it mounted until its closing animation ends. */
+  .palette[data-state="open"] {
+    animation: sheet-in var(--duration-sheet) var(--spring) both;
+  }
+  .palette[data-state="closed"] {
+    animation: sheet-out var(--duration-sheet-exit) var(--ease-in) both;
+  }
+  .palette-scrim[data-state="open"] {
+    animation: fade var(--duration-sheet) var(--ease-out);
+  }
+  .palette-scrim[data-state="closed"] {
+    animation: fade-out var(--duration-sheet-exit) var(--ease-in) both;
+  }
+  /* A faint highlight that follows the pointer over the top bar's controls (TopBar sets --mx / --my, once per frame). Off
+     for touch, reduced motion, reduced transparency, increase contrast and Glass 0 (below and in the fallbacks). */
+  .sheen {
+    position: relative;
+    isolation: isolate;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--text) 10%, transparent), transparent 70%);
+    transition: opacity var(--duration-micro) var(--ease-out);
+  }
+  .sheen:hover::after {
+    opacity: var(--glass-level);
+  }
+  :root[data-glass="off"] .sheen::after,
+  :root[data-reduce-motion="true"] .sheen::after {
+    display: none;
+  }
+  /* The signature moment, once per selected finding (FindingsPanel): the evidence card rises 8 px and fades in (200 ms),
+     the source line's highlight sweeps once (CodeEditor, from 80 ms), then the evidence tier settles (from 200 ms): 360 ms
+     in all. Selecting another finding remounts the card, which cancels it at once. */
+  .evidence-tier {
+    animation: evidence-settle 160ms var(--spring) 200ms both;
+  }
+  /* The calm backdrop: two soft static glows, only on pages that ask for them (data-glow on <html>: Home, sign-in, terms,
+     onboarding, the 404 and page-level empty states), at half of --glass-level. Work screens (workspace, reports,
+     settings) are flat. No motion, no image; level 0 removes it. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: calc(var(--glass-level) * 0.5);
+    background:
+      radial-gradient(60vw 55vh at 6% 0%, var(--backdrop-a), transparent 70%),
+      radial-gradient(55vw 50vh at 100% 100%, var(--backdrop-b), transparent 70%);
+  }
+  :root[data-glass="off"] body::before,
+  :root:not([data-glow]) body::before {
+    display: none;
+  }
+  /* ── Scroll edge ────────────────────────────────────────────
+     Bars stay quiet at rest; a soft fade appears under the top of a scroller only while content is scrolled beneath it
+     (<ScrollEdge />: an IntersectionObserver sentinel sets data-scrolled once, so scrolling itself costs nothing). */
+  .scroll-edge {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: block;
+    height: 0;
+    pointer-events: none;
+  }
+  .scroll-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 14px;
+    background: linear-gradient(color-mix(in srgb, var(--edge, var(--bg)) 92%, transparent), transparent);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  .scroll-edge[data-scrolled]::before {
+    opacity: 1;
+  }
+  /* Soft radial fade to the background colour, used behind centered auth cards. */
+  .vignette {
+    background: radial-gradient(
+      ellipse 360px 420px at 50% 50%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 55%, transparent) 65%,
+      transparent 100%
+    );
+  }
+  /* The tour never blurs or dims the page through its backdrop: it draws its own spotlight. */
+  dialog.cv-tour::backdrop {
+    background: transparent;
+    backdrop-filter: none;
+  }
+  /* ── The assistant's change set, previewed in the editor ── */
+  .cv-change-removed {
+    background: color-mix(in srgb, var(--error) 16%, transparent);
+  }
+  .cv-change-removed-off {
+    background: color-mix(in srgb, var(--error) 6%, transparent);
+  }
+  .cv-change-zone {
+    background: color-mix(in srgb, var(--success) 12%, var(--bg));
+    border-left: 2px solid var(--success);
+    font-family: var(--font-mono);
+    color: var(--text);
+  }
+  .cv-change-zone-off {
+    opacity: 0.55;
+  }
+  .cv-change-added {
+    padding-left: 8px;
+    white-space: pre;
+  }
+  .cv-change-bar {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    color: var(--text-muted);
+  }
+  .cv-change-bar button {
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 0 8px;
+    color: var(--text);
+    background: var(--surface);
+  }
+  .cv-change-bar button[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+  .cv-change-bar button:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 1px;
+  }
+  /* ── Monaco finding decorations ─────────────────────────── */
+  .cv-squiggle-critical,
+  .cv-squiggle-high,
+  .cv-squiggle-medium,
+  .cv-squiggle-low,
+  .cv-squiggle-info {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .cv-squiggle-critical { text-decoration-color: var(--sev-critical); }
+  .cv-squiggle-high { text-decoration-color: var(--sev-high); }
+  .cv-squiggle-medium { text-decoration-color: var(--sev-medium); }
+  .cv-squiggle-low { text-decoration-color: var(--sev-low); }
+  .cv-squiggle-info { text-decoration-color: var(--sev-info); }
+  .cv-glyph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cv-glyph::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--glyph, var(--sev-info));
+  }
+  .cv-glyph-critical { --glyph: var(--sev-critical); }
+  .cv-glyph-high { --glyph: var(--sev-high); }
+  .cv-glyph-medium { --glyph: var(--sev-medium); }
+  .cv-glyph-low { --glyph: var(--sev-low); }
+  .cv-glyph-info { --glyph: var(--sev-info); }
+  .cv-line-finding { background: var(--line-highlight); }
+  .cv-line-selected {
+    position: relative;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  /* The source line's highlight sweeps across once when a finding is selected (part of the signature moment). */
+  .cv-line-selected::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: left;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    animation: evidence-sweep 240ms var(--ease-out) 80ms both;
+  }
+  /* A line a fix just changed: its success tint fades out (the decoration's opacity, not its colour). */
+  .cv-line-applied {
+    background: color-mix(in srgb, var(--success) 22%, transparent);
+    animation: fade-out 1600ms var(--ease-out) forwards;
+  }
+  /* ── The sign-in colour field ──────────────────────────────
+     Two composited layers, transform only, 44 s and 58 s loops; paused off screen and in a background tab (lib/loops.ts),
+     static with reduced motion or reduced transparency, gone at Glass 0. */
+  .color-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: min(1, calc(var(--glass-level) * 2.5));
+  }
+  .color-field > span {
+    position: absolute;
+    width: 90vmax;
+    height: 90vmax;
+    border-radius: 9999px;
+  }
+  .color-field > span:first-child {
+    top: -35vmax;
+    left: -25vmax;
+    background: radial-gradient(closest-side, var(--field-a), transparent);
+    animation: field-a 44s ease-in-out infinite alternate;
+  }
+  .color-field > span:last-child {
+    right: -30vmax;
+    bottom: -40vmax;
+    background: radial-gradient(closest-side, var(--field-b), transparent);
+    animation: field-b 58s ease-in-out infinite alternate;
+  }
+  :root[data-glass="off"] .color-field {
+    display: none;
+  }
+  /* ── Slide to sign in ───────────────────────────────────────
+     The thumb springs to the end or back (transform only); while dragged it follows the pointer with no transition. */
+  .slide-thumb {
+    transition: transform var(--duration-sheet) var(--spring);
+  }
+  .slide-thumb[data-dragging] {
+    transition: none;
+  }
+  .slide-label {
+    animation: slide-label 2.8s ease-in-out infinite;
+  }
+  /* A success check settles in; a ring's arc sweeps into place once; the scan ring's gleam turns while it runs. */
+  .check-in {
+    animation: check-in var(--duration-control) var(--spring) both;
+  }
+  .ring-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring-in var(--duration-sheet) var(--ease-out) both;
+  }
+  .ring-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring-spin 1.6s linear infinite;
+  }
+  /* Clickable content cards lift 2 px under the pointer (transform only; not on touch, not in lists). */
+  .lift {
+    transition: transform var(--duration-micro) var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+  /* Numbers that roll to their value (CountUp): each digit is a column of 0-9 moved by transform. Drawn as generated content,
+     so the page's text holds the value once (screen readers, copy). Instant with reduced motion. */
+  .roll {
+    display: inline-flex;
+  }
+  .roll-digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+    line-height: 1;
+  }
+  .roll-digit[data-blank] {
+    display: none;
+  }
+  .roll-digit::before {
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+    display: block;
+    white-space: pre;
+    transform: translateY(calc(var(--d, 0) * -1em));
+    transition: transform var(--duration-signature) var(--ease-out);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Reduced motion: animations are cut short, transitions are not created at all. A 0.01 ms transition would still be created for every
+   property (transition-property defaults to all) and holds padding, gap and height on their old values for a frame after a resize. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, 0.06 2%, 0.23 6%, 0.5 12%, 0.73 19%, 0.87 26%, 0.95 34%, 0.99 43%, 1.01 54%, 1.012 64%, 1.005 80%, 1);
+  }
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .sheen::after {
+    display: none;
+  }
+}
+/* Settings → Reduce motion: same effect as the OS preference. */
+:root[data-reduce-motion="true"] *,
+:root[data-reduce-motion="true"] *::before,
+:root[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Loops run only where someone sees them (lib/loops.ts): a background tab, or an element scrolled out of view, pauses them. */
+:root[data-hidden] *,
+:root[data-hidden] *::before,
+:root[data-hidden] *::after,
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+/* Reduced motion: the colour field stands still and the slide label stays at full strength (a cut-short loop would stop on a
+   dim frame). Reduced transparency: the field stands still too. */
+@media (prefers-reduced-motion: reduce) {
+  .color-field > span,
+  .slide-label {
+    animation: none !important;
+  }
+}
+:root[data-reduce-motion="true"] .color-field > span,
+:root[data-reduce-motion="true"] .slide-label {
+  animation: none !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .color-field > span {
+    animation: none !important;
+  }
+}
+
+/* ── Print ──────────────────────────────────────────────────
+   Printing switches tokens to the light theme (see providers.tsx). The Final report
+   uses a named Letter page whose margin boxes repeat the header, report id and page
+   numbers on every sheet; the strings come from --report-* set by the report page. */
+@media print {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Paper is white: drop the app's surface fills behind printed content. */
+  html, body, body > div {
+    background: none !important;
+  }
+  .final-report {
+    page: report;
+    print-color-adjust: exact;
+  }
+}
+@page report {
+  size: letter;
+  margin: 0.75in 0.6in 0.7in;
+  @top-left {
+    content: "CodeVision.ai · Final report";
+    font: 600 9pt var(--font-sans);
+    color: var(--text);
+  }
+  @top-right {
+    content: var(--report-meta, "");
+    font: 8pt var(--font-jetbrains);
+    color: var(--text-dim);
+  }
+  @bottom-left {
+    content: var(--report-id, "");
+    font: 8pt var(--font-jetbrains);
+    color: var(--text-dim);
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt var(--font-jetbrains);
+    color: var(--text-dim);
+  }
+}
+
+/* Monaco hosts its context menu outside the editor element, where its --vscode-* colours are not set, so the menu came out
+   transparent with black text. Give that host the menu's colours from our own tokens (dark and light follow them). */
+.shadow-root-host {
+  --vscode-menu-background: var(--elevated);
+  --vscode-menu-foreground: var(--text);
+  --vscode-menu-selectionBackground: color-mix(in srgb, var(--accent) 20%, transparent);
+  --vscode-menu-selectionForeground: var(--text);
+  --vscode-menu-selectionBorder: transparent;
+  --vscode-menu-separatorBackground: var(--border);
+  --vscode-widget-border: var(--border);
+  --vscode-widget-shadow: rgb(0 0 0 / 0.3);
+  --vscode-descriptionForeground: var(--text-muted);
+  --vscode-disabledForeground: var(--text-dim);
+  --vscode-focusBorder: var(--focus);
+  --vscode-keybindingLabel-foreground: var(--text-muted);
+}
+
+/* ── Glass fallbacks ─────────────────────────────────────────
+   Forced colours (Windows high contrast) and browsers without backdrop-filter get the solid surfaces; so does a user who
+   asks the OS for reduced transparency, until they choose a Glass effect themselves (lib/glass.ts). */
+@media (forced-colors: active) {
+  :is(.glass-base, .glass-overlay, .glass-popover) {
+    background-color: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border: 1px solid CanvasText;
+  }
+  body::before {
+    display: none;
+  }
+}
+/* ── Increase contrast ──────────────────────────────────────
+   The OS asks for more contrast (macOS Increase contrast, and browsers that report a high-contrast setting): tertiary text
+   is as strong as secondary text, borders reach 3:1 on every surface (they identify controls), the focus ring is 3 px,
+   every glass surface is solid (lib/glass.ts applies level 0 too) and the backdrop glows are gone.
+   scripts/glass-contrast.mts reads the blocks below (`npm run check`). */
+/* A group's tab strip: a soft edge on the side that has more tabs (none with Increase contrast or reduced transparency, below). */
+.tab-scroller {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.tab-scroller[data-fade~="start"] {
+  --fade-start: 20px;
+}
+.tab-scroller[data-fade~="end"] {
+  --fade-end: 20px;
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .tab-scroller {
+    mask-image: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --focus-width: 3px;
+  }
+  :root:not([data-theme="light"]) {
+    --text-muted: #c7c7cc;
+    --text-dim: #c7c7cc;
+    --border: #7c7c82;
+    --border-strong: #8e8e93;
+    --border-stronger: #a1a1a6;
+  }
+  :root[data-theme="light"] {
+    --text-muted: #48484c;
+    --text-dim: #48484c;
+    --border: #86868b;
+    --border-strong: #6e6e73;
+    --border-stronger: #5f5f64;
+  }
+  :is(.glass-base, .glass-overlay, .glass-popover) {
+    --glass-level: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  body::before {
+    display: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :is(.glass-base, .glass-overlay, .glass-popover) {
+    --glass-level: 0;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-glass-set]) {
+    --glass-level: 0;
+  }
+}
+@media print {
+  body::before {
+    display: none;
+  }
+}

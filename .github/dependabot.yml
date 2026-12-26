@@ -1,0 +1,47 @@
+# Monthly update proposals, one grouped pull request per ecosystem for minor and patch versions; a major version gets its own.
+# A person reviews each one. Nothing merges by itself.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      pip-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directories:
+      - /engines/job-gate
+      - /engines/open-code-review
+    schedule:
+      interval: monthly
+    groups:
+      docker-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      compose-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # A new Postgres major can't read the old data directory: it needs a planned data migration, not a version bump.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]

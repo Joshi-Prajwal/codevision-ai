@@ -1,0 +1,593 @@
+{
+  "generatedFrom": "frontend/src/lib/settings/registry.ts",
+  "renamed": {
+    "theme": "workbench.colorTheme",
+    "editorFont": "editor.fontFamily",
+    "editorFontSize": "editor.fontSize",
+    "reduceMotion": "workbench.reduceMotion",
+    "engines": "analysis.defaultEngines",
+    "minSeverity": "analysis.severityToShow",
+    "liveTargetTesting": "analysis.liveTargetTesting",
+    "defaultBranch": "git.defaultBranch",
+    "googleSignIn": "privacy.googleSignIn",
+    "prScanRepos": "git.pullRequestScans",
+    "rulePack": "analysis.rulePack",
+    "privacyMode": "privacy.defaultMode",
+    "cloudFallback": "privacy.cloudFallback",
+    "tourDone": "workbench.tourDone",
+    "assistantEnabled": "assistant.enabled",
+    "assistantAutoModes": "assistant.autoModes",
+    "autoUpdateAfterMerge": "git.autoUpdateAfterMerge"
+  },
+  "settings": [
+    {
+      "key": "editor.fontFamily",
+      "category": "Editor",
+      "scope": "user",
+      "type": "enum",
+      "default": "jetbrains",
+      "values": [
+        "jetbrains",
+        "system"
+      ],
+      "title": "Font family",
+      "description": "The code font in the editor, diffs and logs."
+    },
+    {
+      "key": "editor.fontSize",
+      "category": "Editor",
+      "scope": "user",
+      "type": "integer",
+      "default": 13,
+      "min": 11,
+      "max": 18,
+      "title": "Font size",
+      "description": "Code font size in pixels; the line height follows it."
+    },
+    {
+      "key": "editor.fontLigatures",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "title": "Font ligatures",
+      "description": "Join character pairs such as => and != into ligatures where the font has them."
+    },
+    {
+      "key": "editor.wordWrap",
+      "category": "Editor",
+      "scope": "user",
+      "type": "enum",
+      "default": "off",
+      "values": [
+        "off",
+        "on"
+      ],
+      "title": "Word wrap",
+      "description": "Wrap long lines at the editor's width instead of scrolling sideways."
+    },
+    {
+      "key": "editor.minimap.enabled",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Minimap",
+      "description": "Show the minimap: a small overview of the file at the editor's right edge."
+    },
+    {
+      "key": "editor.lineNumbers",
+      "category": "Editor",
+      "scope": "user",
+      "type": "enum",
+      "default": "on",
+      "values": [
+        "on",
+        "off",
+        "relative"
+      ],
+      "title": "Line numbers",
+      "description": "Line numbers in the editor's gutter."
+    },
+    {
+      "key": "editor.renderWhitespace",
+      "category": "Editor",
+      "scope": "user",
+      "type": "enum",
+      "default": "selection",
+      "values": [
+        "none",
+        "boundary",
+        "selection",
+        "trailing",
+        "all"
+      ],
+      "title": "Render whitespace",
+      "description": "When to draw spaces and tabs as visible marks."
+    },
+    {
+      "key": "editor.tabSize",
+      "category": "Editor",
+      "scope": "user",
+      "type": "integer",
+      "default": 4,
+      "min": 1,
+      "max": 8,
+      "title": "Tab size",
+      "description": "Columns one tab takes. Used when the file's own indentation can't be detected."
+    },
+    {
+      "key": "editor.insertSpaces",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Insert spaces",
+      "description": "Pressing Tab inserts spaces. Used when the file's own indentation can't be detected."
+    },
+    {
+      "key": "editor.detectIndentation",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Detect indentation",
+      "description": "Follow each file's own tab size and spaces or tabs, instead of the two settings above."
+    },
+    {
+      "key": "editor.cursorStyle",
+      "category": "Editor",
+      "scope": "user",
+      "type": "enum",
+      "default": "line",
+      "values": [
+        "line",
+        "line-thin",
+        "block",
+        "block-outline",
+        "underline",
+        "underline-thin"
+      ],
+      "title": "Cursor style",
+      "description": "The shape of the text cursor."
+    },
+    {
+      "key": "editor.cursorBlinking",
+      "category": "Editor",
+      "scope": "user",
+      "type": "enum",
+      "default": "blink",
+      "values": [
+        "blink",
+        "smooth",
+        "phase",
+        "expand",
+        "solid"
+      ],
+      "title": "Cursor blinking",
+      "description": "How the text cursor blinks. Reduce motion turns blinking off."
+    },
+    {
+      "key": "editor.smoothScrolling",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Smooth scrolling",
+      "description": "Animate scrolling in the editor. Reduce motion turns it off."
+    },
+    {
+      "key": "editor.stickyScroll.enabled",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "title": "Sticky scroll",
+      "description": "Keep the enclosing function and class lines at the top of the editor while you scroll."
+    },
+    {
+      "key": "editor.bracketPairColorization.enabled",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Bracket pair colours",
+      "description": "Colour matching brackets by nesting level."
+    },
+    {
+      "key": "workbench.editor.enablePreview",
+      "category": "Editor",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Preview editors",
+      "description": "One click on a file, a search result or a finding opens it in a preview tab, with its title in italics, that the next such click replaces. Double-clicking, editing, saving or Keep Open makes it a normal tab."
+    },
+    {
+      "key": "workbench.breadcrumbs.enabled",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Breadcrumbs",
+      "description": "Show the file path and current symbol above the editor."
+    },
+    {
+      "key": "workbench.findings.autoOpen",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Open the findings panel on start",
+      "description": "Open the AI panel's findings when a repository with open findings is shown."
+    },
+    {
+      "key": "workbench.layout.sidebarVisible",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Primary sidebar",
+      "description": "Show the primary sidebar (explorer, search, source control, pull requests)."
+    },
+    {
+      "key": "workbench.layout.secondaryVisible",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Secondary panel",
+      "description": "Show the secondary panel (the assistant and findings)."
+    },
+    {
+      "key": "workbench.layout.panelVisible",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "title": "Bottom panel",
+      "description": "Show the bottom panel (problems, terminal, logs)."
+    },
+    {
+      "key": "workbench.layout.panelMaximized",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "title": "Maximise the bottom panel",
+      "description": "Give the bottom panel the editor's height while it is open."
+    },
+    {
+      "key": "workbench.layout.sidebarSide",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "enum",
+      "default": "left",
+      "values": [
+        "left",
+        "right"
+      ],
+      "title": "Primary sidebar side",
+      "description": "Which side of the editor the primary sidebar sits on."
+    },
+    {
+      "key": "workbench.layout.secondarySide",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "enum",
+      "default": "right",
+      "values": [
+        "left",
+        "right"
+      ],
+      "title": "Secondary panel side",
+      "description": "Which side of the editor the secondary panel sits on."
+    },
+    {
+      "key": "workbench.reopenLastRepository",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Reopen the last repository",
+      "description": "On start, show the repository you had open last time."
+    },
+    {
+      "key": "workbench.dateFormat",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "enum",
+      "default": "relative",
+      "values": [
+        "relative",
+        "absolute"
+      ],
+      "title": "Date format",
+      "description": "How times are written in lists. Always in your local time zone."
+    },
+    {
+      "key": "workbench.tourDone",
+      "category": "Workbench",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "internal": true,
+      "title": "Guided tour seen",
+      "description": "The first-run tour was finished or skipped (Help → Take the tour replays it)."
+    },
+    {
+      "key": "workbench.colorTheme",
+      "category": "Appearance",
+      "scope": "user",
+      "type": "enum",
+      "default": "system",
+      "values": [
+        "dark",
+        "light",
+        "system"
+      ],
+      "title": "Colour theme",
+      "description": "System follows your operating system's light or dark appearance; Dark or Light keeps one."
+    },
+    {
+      "key": "workbench.glassEffect",
+      "category": "Appearance",
+      "scope": "user",
+      "type": "integer",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "oneOf": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        70,
+        100
+      ],
+      "title": "Glass effect",
+      "description": "How strong the frosted-glass look of the shell, menus and dialogs is, from 0 % (fully solid) to 100 %. Code, diffs, the terminal and long text stay solid at every level. Reduced transparency and high contrast turn it off."
+    },
+    {
+      "key": "workbench.reduceMotion",
+      "category": "Appearance",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "title": "Reduce motion",
+      "description": "Turn off animations, as the operating system's reduced-motion setting does."
+    },
+    {
+      "key": "analysis.defaultEngines",
+      "category": "Analysis",
+      "scope": "user",
+      "type": "enumList",
+      "default": [
+        "review",
+        "security"
+      ],
+      "values": [
+        "review",
+        "security"
+      ],
+      "minItems": 1,
+      "title": "Default scan engines",
+      "description": "The engines a new scan runs: the review engine, the security engine, or both."
+    },
+    {
+      "key": "analysis.severityToShow",
+      "category": "Analysis",
+      "scope": "user",
+      "type": "enum",
+      "default": "info",
+      "values": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity to show",
+      "description": "The workspace shows findings at or above this severity. Reports always include everything."
+    },
+    {
+      "key": "analysis.rulePack",
+      "category": "Analysis",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Deterministic rule pack",
+      "description": "Run CodeVision's deterministic rules after the engines."
+    },
+    {
+      "key": "analysis.liveTargetTesting",
+      "category": "Analysis",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "confirmOn": "I own the live targets I scan, or have written permission to test them.",
+      "title": "Live target testing",
+      "description": "Let the security engine test a live URL of your own app. Off by default; turning it on needs your confirmation."
+    },
+    {
+      "key": "assistant.enabled",
+      "category": "Assistant",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Chat assistant",
+      "description": "Show the chat assistant (Beta)."
+    },
+    {
+      "key": "assistant.autoModes",
+      "category": "Assistant",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Allow auto modes",
+      "description": "Let a session switch to Assisted auto or Full auto. Off keeps every session in Manual."
+    },
+    {
+      "key": "assistant.defaultApprovalMode",
+      "category": "Assistant",
+      "scope": "user",
+      "type": "enum",
+      "default": "manual",
+      "values": [
+        "manual",
+        "assisted",
+        "full"
+      ],
+      "title": "Default approval mode",
+      "description": "The mode a new session asks for. Anything above Manual still asks for your confirmation in that session; pull requests always wait for your click."
+    },
+    {
+      "key": "assistant.tokenBudget",
+      "category": "Assistant",
+      "scope": "user",
+      "type": "integer",
+      "default": 30000,
+      "min": 2000,
+      "max": 200000,
+      "title": "Token budget per session",
+      "description": "Tokens one session may spend. The server's own ceiling applies when it is lower."
+    },
+    {
+      "key": "assistant.prCap",
+      "category": "Assistant",
+      "scope": "user",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "title": "Pull requests per session",
+      "description": "Pull requests one session may prepare. Each still waits for your approval click."
+    },
+    {
+      "key": "git.defaultBranch",
+      "category": "Git",
+      "scope": "user",
+      "type": "string",
+      "default": "main",
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._/-]+$",
+      "title": "Default branch to review",
+      "description": "Used when a pull request has no base set."
+    },
+    {
+      "key": "git.autoUpdateAfterMerge",
+      "category": "Git",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Update after a fix is merged",
+      "description": "Start \"Update to latest\" by itself when Refresh from GitHub sees a CodeVision fix merged."
+    },
+    {
+      "key": "git.pullRequestScans",
+      "category": "Git",
+      "scope": "user",
+      "type": "stringList",
+      "default": [],
+      "maxItems": 200,
+      "maxLength": 300,
+      "title": "Scan pull requests",
+      "description": "Repositories whose pull requests are scanned automatically."
+    },
+    {
+      "key": "git.localClonePaths",
+      "category": "Git",
+      "scope": "repository",
+      "type": "pathMap",
+      "default": {},
+      "maxItems": 200,
+      "maxLength": 500,
+      "title": "Local clone paths",
+      "description": "Where each repository is cloned on your computer, for Open in VS Code. Never sent to GitHub."
+    },
+    {
+      "key": "notifications.scanCompleted",
+      "category": "Notifications",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Scan completed",
+      "description": "Notify when a scan finishes."
+    },
+    {
+      "key": "notifications.criticalFinding",
+      "category": "Notifications",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Critical finding",
+      "description": "Notify when a scan finds something critical."
+    },
+    {
+      "key": "notifications.validationDone",
+      "category": "Notifications",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "title": "Validation done",
+      "description": "Notify when a sandbox validation run finishes."
+    },
+    {
+      "key": "privacy.defaultMode",
+      "category": "Privacy",
+      "scope": "user",
+      "type": "enum",
+      "default": "cloud",
+      "values": [
+        "cloud",
+        "hybrid",
+        "local"
+      ],
+      "title": "Default privacy mode",
+      "description": "Where code may be analysed for a new public repository. A private repository always asks."
+    },
+    {
+      "key": "privacy.cloudFallback",
+      "category": "Privacy",
+      "scope": "user",
+      "type": "boolean",
+      "default": false,
+      "title": "Hybrid: allow cloud steps for private code",
+      "description": "In Hybrid mode, let the verifier and fix proposals send masked excerpts of a private repository to a service approved for private code."
+    },
+    {
+      "key": "privacy.untrustedNoticeSeen",
+      "category": "Privacy",
+      "scope": "repository",
+      "type": "stringList",
+      "default": [],
+      "maxItems": 200,
+      "maxLength": 80,
+      "internal": true,
+      "title": "Untrusted-code notice read for",
+      "description": "Repositories whose untrusted-code notice was dismissed. The status bar's Sandbox item shows the notice any time."
+    },
+    {
+      "key": "privacy.googleSignIn",
+      "category": "Privacy",
+      "scope": "user",
+      "type": "boolean",
+      "default": true,
+      "internal": true,
+      "title": "Google sign-in",
+      "description": "Kept from earlier settings; sign-in methods are managed under Connections."
+    },
+    {
+      "key": "keyboard.bindings",
+      "category": "Keyboard",
+      "scope": "user",
+      "type": "keybindings",
+      "default": [],
+      "internal": true,
+      "title": "Keyboard shortcuts",
+      "description": "Your rebindings, edited in the keyboard shortcuts editor."
+    }
+  ]
+}

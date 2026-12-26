@@ -1,0 +1,42 @@
+# Local dev infrastructure, for this machine only: the development password and the open Redis are why both ports are published
+# on the loopback address. The API and frontend run on the host (see backend/README.md). Production is a different file with
+# no published database ports: docs/security/production-hardening.md.
+# Postgres is published on 5433 so it doesn't collide with a natively installed Postgres on 5432.
+services:
+  postgres:
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: codevision
+      POSTGRES_PASSWORD: codevision
+      POSTGRES_DB: codevision
+    ports:
+      - "127.0.0.1:5433:5432"
+      - "[::1]:5433:5432"  # `localhost` tries IPv6 first: without this every new connection waits for it to fail
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codevision -d codevision"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:6379:6379"
+      - "[::1]:6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:

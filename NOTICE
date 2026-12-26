@@ -1,0 +1,20 @@
+CodeVision.ai
+Copyright 2026 Prajwal Joshi and the CodeVision.ai contributors
+
+CodeVision.ai's own code is licensed under MIT OR Apache-2.0 (LICENSE-MIT, LICENSE-APACHE).
+
+This repository includes third-party software, each part under its own licence:
+
+* engines/open-code-review/src: Open Code Review (https://github.com/alibaba/open-code-review),
+  Copyright 2026 alibaba/open-code-review Contributors. Apache License 2.0 (engines/open-code-review/LICENSE).
+  Its viewer icons include Ant Design Icons, Copyright (c) 2015-present Ant UED, MIT License
+  (engines/open-code-review/src/internal/viewer/static/icons/NOTICE).
+
+* engines/strix/src: Strix (https://github.com/usestrix/strix), Copyright 2025 OmniSecure Inc.
+  Apache License 2.0 (engines/strix/LICENSE).
+
+* engines/oss-scanner: templates and build tools from https://github.com/anthropics/oss-scanner,
+  Copyright 2026 Anthropic PBC. Apache License 2.0 (engines/oss-scanner/LICENSE).
+
+None of these projects publishes a NOTICE file of its own. What was kept, removed or changed is listed in each
+folder's VENDORED.md. See CREDITS.md for how each is used.

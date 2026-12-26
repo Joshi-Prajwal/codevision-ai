@@ -1,0 +1,58 @@
+name: Bug report
+description: Something doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security problems go through [SECURITY.md](https://github.com/Joshi-Prajwal/codevision-ai/blob/main/SECURITY.md), not here.**
+        Please never paste keys, tokens, `.env` contents or code you aren't allowed to share.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add a public repository ...
+        2. Run Code Review only ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sign-in and accounts
+        - Adding repositories and the queue
+        - Scans, findings and evidence tiers
+        - Explanations, fixes and pull requests
+        - Reports, history and exports
+        - Settings and usage
+        - Running it locally (setup, Docker, workers)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Frontend mode
+      options:
+        - Live (connected to the API)
+        - Mock (sample data)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: The scan's log lines, the request id (X-Request-ID) or a screenshot. Remove anything secret first.
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      placeholder: e.g. the output of git rev-parse --short HEAD

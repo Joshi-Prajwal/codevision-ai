@@ -1,0 +1,21 @@
+{
+  "_comment": "The planted bugs and the clean files for the engine benchmark. Written BEFORE any engine was run and not changed afterwards to flatter the numbers (docs/engine-benchmark.md). `rules` is true when the deterministic rule pack claims to cover that class, so the acceptance gate expects it found there; false means the class is left for the engine's model workers. No value here is a real secret.",
+  "version": "1",
+  "planted": [
+    {"file": "python/sqli.py",          "line": 7, "class": "sql-injection",            "cwe": "CWE-89",  "rules": true},
+    {"file": "python/cmdi.py",          "line": 6, "class": "command-injection",        "cwe": "CWE-78",  "rules": true},
+    {"file": "python/secret.py",        "line": 3, "class": "hardcoded-secret",         "cwe": "CWE-798", "rules": true},
+    {"file": "python/deserialize.py",   "line": 6, "class": "insecure-deserialization", "cwe": "CWE-502", "rules": true},
+    {"file": "python/weakcrypto.py",    "line": 6, "class": "weak-crypto",              "cwe": "CWE-916", "rules": true},
+    {"file": "python/pathtrav.py",      "line": 7, "class": "path-traversal",           "cwe": "CWE-22",  "rules": false},
+    {"file": "python/idor.py",          "line": 8, "class": "idor",                     "cwe": "CWE-639", "rules": false},
+    {"file": "python/ssrf.py",          "line": 8, "class": "ssrf",                     "cwe": "CWE-918", "rules": false},
+    {"file": "javascript/xss.js",       "line": 3, "class": "xss",                      "cwe": "CWE-79",  "rules": true},
+    {"file": "javascript/cmdi.js",      "line": 5, "class": "command-injection",        "cwe": "CWE-78",  "rules": true},
+    {"file": "javascript/secret.ts",    "line": 3, "class": "hardcoded-secret",         "cwe": "CWE-798", "rules": true},
+    {"file": "javascript/weakcrypto.js","line": 5, "class": "weak-crypto",              "cwe": "CWE-916", "rules": true},
+    {"file": "javascript/pathtrav.ts",  "line": 5, "class": "path-traversal",           "cwe": "CWE-22",  "rules": false},
+    {"file": "javascript/ssrf.ts",      "line": 3, "class": "ssrf",                     "cwe": "CWE-918", "rules": false}
+  ],
+  "clean": ["python/clean.py", "javascript/clean.ts"]
+}

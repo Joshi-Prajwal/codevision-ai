@@ -1,0 +1,39 @@
+node_modules/
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.tar
+*.bak
+*.har
+dist/
+build/
+.next/
+__pycache__/
+venv/
+.DS_Store
+.claude/
+.playwright-mcp/
+test-results/
+playwright-report/
+.claude/
+.playwright-mcp/
+
+# Backend
+.venv/
+.pytest_cache/
+backend/.env.local
+
+# The code editor's files, copied from node_modules by frontend/scripts/copy-monaco.mjs
+frontend/public/monaco/
+
+# production secrets
+deploy/.env

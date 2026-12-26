@@ -1,0 +1,97 @@
+name: Deploy to AWS
+
+# Builds both images on GitHub's free runners, pushes them to GHCR, then updates the AWS server over SSH.
+# Required repository settings (Settings > Secrets and variables > Actions):
+#   Variable  DOMAIN        e.g. example.com   (used to bake the API URL into the frontend)
+#   Secret    AWS_HOST      the server's address
+#   Secret    AWS_SSH_KEY   the private key (PEM) of the deploy key pair
+# Optional: Variable AWS_USER (default ubuntu)
+
+# Started by hand only (Actions > Deploy to AWS > Run workflow): a push or a release never deploys.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  API_IMAGE: ghcr.io/joshi-prajwal/codevision-api
+  WEB_IMAGE: ghcr.io/joshi-prajwal/codevision-web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push API image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: deploy/Dockerfile.backend
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.API_IMAGE }}:${{ github.sha }}
+            ${{ env.API_IMAGE }}:latest
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Build and push web image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: deploy/Dockerfile.frontend
+          platforms: linux/amd64
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=https://api.${{ vars.DOMAIN }}
+          tags: |
+            ${{ env.WEB_IMAGE }}:${{ github.sha }}
+            ${{ env.WEB_IMAGE }}:latest
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - name: Copy compose and Caddy files to the server
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345  # v1.0.0
+        with:
+          host: ${{ secrets.AWS_HOST }}
+          username: ${{ vars.AWS_USER || 'ubuntu' }}
+          key: ${{ secrets.AWS_SSH_KEY }}
+          source: "deploy/docker-compose.aws.yml,deploy/Caddyfile"
+          target: "~/codevision"
+          strip_components: 1
+      - name: Pull images and restart
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2  # v1.2.5
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+          API_IMAGE: ${{ env.API_IMAGE }}
+          WEB_IMAGE: ${{ env.WEB_IMAGE }}
+        with:
+          host: ${{ secrets.AWS_HOST }}
+          username: ${{ vars.AWS_USER || 'ubuntu' }}
+          key: ${{ secrets.AWS_SSH_KEY }}
+          envs: IMAGE_TAG,API_IMAGE,WEB_IMAGE
+          script_stop: true
+          script: |
+            cd ~/codevision
+            export IMAGE_TAG API_IMAGE WEB_IMAGE
+            docker compose --env-file .env -f docker-compose.aws.yml pull
+            docker compose --env-file .env -f docker-compose.aws.yml up -d --remove-orphans
+            docker image prune -f
+            sleep 20
+            curl -fsS "https://api.$(grep ^DOMAIN= .env | cut -d= -f2)/healthz"

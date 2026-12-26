@@ -1,0 +1,20 @@
+# Nothing here may reach an image, whatever a future Dockerfile copies.
+.git
+.github
+.claude
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/node_modules
+**/.next*
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/test-results
+**/playwright-report
+backend/tests
+frontend/e2e
+frontend/e2e-live
+docs

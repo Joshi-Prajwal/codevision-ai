@@ -1,0 +1,117 @@
+{
+  "generatedFrom": "frontend/src/lib/symbols.ts",
+  "rules": {
+    "python": [
+      {
+        "kind": "class",
+        "pattern": "^(\\s*)class\\s+([A-Za-z_]\\w*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "function",
+        "pattern": "^(\\s*)(?:async\\s+)?def\\s+([A-Za-z_]\\w*)",
+        "indent": 1,
+        "name": 2
+      }
+    ],
+    "javascript": [
+      {
+        "kind": "class",
+        "pattern": "^(\\s*)(?:export\\s+)?(?:default\\s+)?(?:abstract\\s+)?class\\s+([A-Za-z_$][\\w$]*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "interface",
+        "pattern": "^(\\s*)(?:export\\s+)?(?:declare\\s+)?interface\\s+([A-Za-z_$][\\w$]*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "enum",
+        "pattern": "^(\\s*)(?:export\\s+)?(?:declare\\s+)?(?:const\\s+)?enum\\s+([A-Za-z_$][\\w$]*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "type",
+        "pattern": "^(\\s*)(?:export\\s+)?(?:declare\\s+)?type\\s+([A-Za-z_$][\\w$]*)\\s*(?:<[^=]*>)?\\s*=",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "function",
+        "pattern": "^(\\s*)(?:export\\s+)?(?:default\\s+)?(?:declare\\s+)?(?:async\\s+)?function\\s*\\*?\\s*([A-Za-z_$][\\w$]*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "function",
+        "pattern": "^(\\s*)(?:export\\s+)?(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*(?::[^=]+)?=\\s*(?:async\\s+)?(?:function\\b|\\([^)]*\\)\\s*(?::[^=]+)?=>|[A-Za-z_$][\\w$]*\\s*=>)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "method",
+        "pattern": "^(\\s+)(?=\\S)(?:(?:public|private|protected|static|readonly|async|override|abstract|get|set)\\s+)*(?!(?:if|for|while|switch|catch|return|function|else|do|try|with|new|typeof|await)\\b)([A-Za-z_$][\\w$]*)\\s*(?:<[^>]*>)?\\s*\\([^;=]*\\)\\s*(?::[^{=;]+)?\\{\\s*$",
+        "indent": 1,
+        "name": 2
+      }
+    ],
+    "go": [
+      {
+        "kind": "method",
+        "pattern": "^func\\s+\\(\\s*\\w+\\s+\\*?([A-Za-z_]\\w*)(?:\\[[^\\]]*\\])?\\s*\\)\\s+([A-Za-z_]\\w*)",
+        "container": 1,
+        "name": 2
+      },
+      {
+        "kind": "function",
+        "pattern": "^func\\s+([A-Za-z_]\\w*)",
+        "name": 1
+      },
+      {
+        "kind": "struct",
+        "pattern": "^type\\s+([A-Za-z_]\\w*)(?:\\[[^\\]]*\\])?\\s+struct\\b",
+        "name": 1
+      },
+      {
+        "kind": "interface",
+        "pattern": "^type\\s+([A-Za-z_]\\w*)(?:\\[[^\\]]*\\])?\\s+interface\\b",
+        "name": 1
+      },
+      {
+        "kind": "type",
+        "pattern": "^type\\s+([A-Za-z_]\\w*)\\s+\\S",
+        "name": 1
+      }
+    ],
+    "java": [
+      {
+        "kind": "class",
+        "pattern": "^(\\s*)(?:(?:public|private|protected|abstract|final|static|sealed|non-sealed|strictfp)\\s+)*(?:class|record)\\s+([A-Za-z_]\\w*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "interface",
+        "pattern": "^(\\s*)(?:(?:public|private|protected|abstract|static|sealed|non-sealed)\\s+)*@?interface\\s+([A-Za-z_]\\w*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "enum",
+        "pattern": "^(\\s*)(?:(?:public|private|protected|static)\\s+)*enum\\s+([A-Za-z_]\\w*)",
+        "indent": 1,
+        "name": 2
+      },
+      {
+        "kind": "method",
+        "pattern": "^(\\s+)(?=\\S)(?:@\\w+\\s+)*(?:(?:public|private|protected|static|final|abstract|synchronized|native|default|strictfp)\\s+)*(?:<[^>]+>\\s+)?(?!(?:if|for|while|switch|catch|return|new|else|throw|try|do|case)\\b)[\\w<>\\[\\],.? ]+?\\s+([A-Za-z_]\\w*)\\s*\\([^;]*\\)\\s*(?:throws\\s+[\\w., ]+)?\\s*\\{?\\s*$",
+        "indent": 1,
+        "name": 2
+      }
+    ]
+  }
+}
