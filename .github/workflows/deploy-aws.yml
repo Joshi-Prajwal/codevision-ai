@@ -1,15 +1,22 @@
 name: Deploy to AWS
 
-# Builds both images on GitHub's free runners, pushes them to GHCR, then updates the AWS server over SSH.
+# Builds both images on GitHub's free runners and pushes them to GHCR. Updating the server is a separate choice, off by default:
+# it needs SSH from GitHub's addresses, and a server whose SSH is open to its owner only is updated by hand (deploy/UPDATE.md).
 # Required repository settings (Settings > Secrets and variables > Actions):
 #   Variable  DOMAIN        e.g. example.com   (used to bake the API URL into the frontend)
+# Only for the SSH deploy:
 #   Secret    AWS_HOST      the server's address
 #   Secret    AWS_SSH_KEY   the private key (PEM) of the deploy key pair
-# Optional: Variable AWS_USER (default ubuntu)
+#   Variable  AWS_USER      optional (default ubuntu)
 
-# Started by hand only (Actions > Deploy to AWS > Run workflow): a push or a release never deploys.
+# Started by hand only (Actions > Deploy to AWS > Run workflow): a push or a release never builds or deploys.
 on:
   workflow_dispatch:
+    inputs:
+      ssh_deploy:
+        description: Also update the server over SSH (GitHub must be able to reach it)
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-aws
@@ -27,6 +34,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check the DOMAIN variable
+        env:
+          DOMAIN: ${{ vars.DOMAIN }}
+        run: '[ -n "$DOMAIN" ] || { echo "::error::Set the repository variable DOMAIN first: the API address is built into the web image"; exit 1; }'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
@@ -35,6 +46,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push API image
+        id: api
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: .
@@ -47,6 +59,7 @@ jobs:
           cache-from: type=gha,scope=api
           cache-to: type=gha,mode=max,scope=api
       - name: Build and push web image
+        id: web
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: .
@@ -61,7 +74,17 @@ jobs:
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
 
+      - name: Show the digests
+        run: |
+          {
+            echo "| Image | Digest |"
+            echo "|---|---|"
+            echo "| \`$API_IMAGE:$GITHUB_SHA\` | \`${{ steps.api.outputs.digest }}\` |"
+            echo "| \`$WEB_IMAGE:$GITHUB_SHA\` | \`${{ steps.web.outputs.digest }}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
+    if: inputs.ssh_deploy
     needs: build
     runs-on: ubuntu-latest
     steps:

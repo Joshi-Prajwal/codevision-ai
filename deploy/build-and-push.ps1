@@ -31,4 +31,4 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 docker push "$Owner/codevision-web:$Tag"
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
-Write-Host "Done. Now run the update command on the server (deploy/AWS-DEPLOY.md, step 6)." -ForegroundColor Green
+Write-Host "Done. Now follow deploy/UPDATE.md on the server." -ForegroundColor Green
