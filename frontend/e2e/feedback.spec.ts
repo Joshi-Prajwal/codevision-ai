@@ -132,6 +132,7 @@ test("the Help menu and the command palette open Send feedback", async ({ page }
   await expect(page.getByRole("heading", { level: 2, name: "Send feedback" })).toBeVisible();
 
   await gotoSignedIn(page, "/home");
+  await expect(page.getByRole("button", { name: "Help" })).toBeVisible(); // the app shows its page and starts listening for shortcuts together, after "load"
   await page.keyboard.press("Control+k");
   const palette = page.getByRole("dialog", { name: "Command palette" });
   await palette.getByRole("combobox").fill("send feedback");
