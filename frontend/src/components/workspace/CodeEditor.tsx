@@ -79,6 +79,12 @@ export function CodeEditor({ fileKey, buffer, group = 0 }: { fileKey: FileKey; b
   });
   const [blameCard, setBlameCard] = useState<{ commit: BlameCommit; top: number } | null>(null);
   const blameTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const blameCardRef = useRef<HTMLDivElement>(null);
+  /** Close the commit card soon, unless the pointer is on it by then (asked of the browser: see keepCard). */
+  const hideBlameSoon = () => {
+    clearTimeout(blameTimer.current);
+    blameTimer.current = setTimeout(() => !blameCardRef.current?.matches(":hover") && setBlameCard(null), HIDE_DELAY);
+  };
 
   // Monaco draws its context menu in a shadow root inside the editor, so react-resizable-panels sees a press on a menu item
   // as a press on the editor, and when the item lies within a resize handle's hit margin it takes the press for a resize:
@@ -111,13 +117,14 @@ export function CodeEditor({ fileKey, buffer, group = 0 }: { fileKey: FileKey; b
   useEffect(() => {
     hoverRef.current = hover;
   });
-  // The pointer is on the card. Checked when a hide timer fires, so a late "left the editor" from Monaco (it can arrive
-  // after the card's own pointerenter) never closes the card under the pointer.
-  const overCard = useRef(false);
   const explainerOpen = useRef(false); // the evidence-tier explainer inside the card is open
   const cardRef = useRef<HTMLDivElement>(null);
-  /** The card must stay: its tier explainer is open, or the card (or anything in it) has the pointer or the focus. */
-  const keepCard = () => explainerOpen.current || overCard.current || !!cardRef.current?.contains(document.activeElement);
+  /**
+   * The card must stay: its tier explainer is open, or the card (or anything in it) has the pointer or the focus. The browser is asked
+   * where the pointer is: when Monaco re-renders the marker under the pointer, the marker's pointerout never comes, and React, which
+   * works pointerenter out from it, never reports the pointer entering the card.
+   */
+  const keepCard = () => explainerOpen.current || !!cardRef.current?.matches(":hover") || !!cardRef.current?.contains(document.activeElement);
   const detailsRef = useRef<HTMLButtonElement>(null);
   const cardFor = useWorkspace((s) => s.cardFor);
   /** Close a pointer-opened card soon, unless the pointer is on it by then. A keyboard-opened card ignores the pointer. */
@@ -136,7 +143,6 @@ export function CodeEditor({ fileKey, buffer, group = 0 }: { fileKey: FileKey; b
   };
   const closeCard = (refocus: boolean) => {
     clearTimeout(hideTimer.current);
-    overCard.current = false;
     explainerOpen.current = false;
     setHover(null);
     if (refocus) editorRef.current?.focus();
@@ -521,7 +527,7 @@ export function CodeEditor({ fileKey, buffer, group = 0 }: { fileKey: FileKey; b
         setBlameCard((c) => (c?.commit.sha === range.commit.sha && Math.abs(c.top - top) < 1 ? c : { commit: range.commit, top }));
         return;
       }
-      blameTimer.current = setTimeout(() => setBlameCard(null), HIDE_DELAY);
+      hideBlameSoon();
       const pos = e.target.position;
       const { fileFindings: list, content } = live.current;
       const hit = pos
@@ -609,12 +615,10 @@ export function CodeEditor({ fileKey, buffer, group = 0 }: { fileKey: FileKey; b
       )}
       {blameCard && (
         <div
+          ref={blameCardRef}
           role="dialog"
           aria-label={`Commit ${blameCard.commit.short}`}
-          onPointerEnter={() => clearTimeout(blameTimer.current)}
-          onPointerLeave={() => {
-            blameTimer.current = setTimeout(() => setBlameCard(null), HIDE_DELAY);
-          }}
+          onPointerLeave={hideBlameSoon}
           style={{ top: blameCard.top, left: 8 }}
           className="glass-popover absolute z-(--z-dropdown) w-[min(380px,calc(100%-16px))] animate-fade rounded-md border border-border px-3 py-2.5"
         >
@@ -654,14 +658,7 @@ export function CodeEditor({ fileKey, buffer, group = 0 }: { fileKey: FileKey; b
           role="dialog"
           aria-label={`Finding: ${hover.finding.title}`}
           aria-describedby="cv-card-message"
-          onPointerEnter={() => {
-            overCard.current = true;
-            clearTimeout(hideTimer.current);
-          }}
-          onPointerLeave={() => {
-            overCard.current = false;
-            hideSoon(HIDE_DELAY);
-          }}
+          onPointerLeave={() => hideSoon(HIDE_DELAY)}
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.preventDefault();
