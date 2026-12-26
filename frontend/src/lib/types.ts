@@ -1150,6 +1150,10 @@ export type UsageLimits = {
   sample?: boolean;
 };
 
+/** Where scans run on this server. "not used": it always uses the built-in analysis, which only reads the code. "not available": the
+ * engines' containers can't run now, so scans fall back to the built-in analysis. */
+export type SandboxState = "available" | "not available" | "not used";
+
 /** GET /healthz/details: whether each part answers. No secret, URL, host or provider name. */
 export type HealthDetails = {
   database: "ok" | "unreachable";
@@ -1158,7 +1162,7 @@ export type HealthDetails = {
   docker: "ok" | "unreachable" | "not installed";
   localModel: "available" | "not detected" | "not configured";
   /** The engine's own parts: the sandbox, and whether the kill switch is on. Kinds only. */
-  engine?: { killSwitch?: boolean; sandbox?: "available" | "not available" };
+  engine?: { killSwitch?: boolean; sandbox?: SandboxState };
   sample?: boolean;
 };
 

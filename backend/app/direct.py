@@ -8,6 +8,7 @@ important files, a few per request, and its JSON answer is turned into findings 
 Nothing from the repository is executed. The model only ever sees the masked text (secrets masked, same lines), and
 repository content is framed as data. Every finding is tier AI suggestion: nothing here is ever "validated" (that
 needs the security engine's sandbox proof). Findings whose file or lines don't exist are dropped, like the engines'.
+A group whose answer can't be read twice is asked about file by file, so one troublesome file doesn't cost the others.
 SECURITY_ENGINE_ENABLED=false still turns the security stage off; BUILTIN_ANALYSIS=false turns this fallback off."""
 
 import asyncio
@@ -284,7 +285,10 @@ async def analyse(
     failed: list[str] = []
     unreached: list[str] = []
     stopped = None
-    for i, group in enumerate(groups):
+    total = sum(len(g) for g in groups)
+    todo = [(group, 2) for group in groups]  # (files, how often to ask about them)
+    while todo:
+        group, attempts = todo.pop(0)
         names = [p for p, _ in group]
         done = len(reviewed) + len(failed)
         await say(f"analysing {done + 1}–{done + len(group)} of {len(paths)} files: {', '.join(names)}", "info")
@@ -294,25 +298,29 @@ async def analyse(
         ]
         items = None
         try:
-            for attempt in range(2):
+            for attempt in range(attempts):
                 items = parse_answer(await _ask(messages, access, roles, say, wait, answer_tokens))
                 if items is not None:
                     break
-                if attempt == 0:
+                if attempt + 1 < attempts:
                     await say("the model's answer couldn't be read — asking again", "warn")
                     messages = [*messages, {"role": "user", "content": "That answer could not be read. Answer again with the JSON object only, exactly in the shape described."}]
         except Unavailable as e:
             chain = providers.chain()
             stopped = str(e) or next(filter(None, (chain.unavailable_until(r, access) for r in roles)), None) or "Every model endpoint is unavailable right now (rate-limited, out of quota or unreachable)"
-            unreached += [p for g in groups[i:] for p, _ in g]
+            unreached += [p for g in [group, *(g for g, _ in todo)] for p, _ in g]
             break
+        if items is None and len(group) > 1:
+            await say("the model's answer couldn't be read twice — asking about each file alone", "warn")
+            todo[:0] = [([file], 1) for file in group]
+            continue
         if items is None:
             failed += names  # never counted as analysed
-            await say(f"could not analyse {', '.join(names)}: the model's answer couldn't be read twice", "warn")
+            await say(f"could not analyse {', '.join(names)}: the model's answer couldn't be read", "warn")
         else:
             found = await asyncio.to_thread(to_drafts, items, root, kind, set(names))
             drafts += found
             reviewed += names
             await say(f"{len(found)} finding{'s' * (len(found) != 1)} in {', '.join(names)}", "info")
-        await progress((i + 1) / len(groups))
+        await progress((len(reviewed) + len(failed)) / total)
     return {"drafts": drafts, "files": paths, "reviewed": reviewed, "failed": failed, "unreached": unreached, "stopped": stopped}

@@ -5,7 +5,7 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_TELEMETRY_DISABLED=1
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ .
-RUN npm run build && npm prune --omit=dev
+RUN npm run build && npm prune --omit=dev && rm -rf .next/cache
 
 FROM node:24-slim
 WORKDIR /app
@@ -13,5 +13,8 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 # npm and yarn are not needed to run the app, and their own packages carry advisories.
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /opt/yarn-*
 COPY --from=build /app ./
+# Runs as the image's unprivileged user. The app's files belong to root, so it can't change them: only its cache is writable.
+RUN install -d -o node -g node .next/cache
+USER node
 EXPOSE 3000
 CMD ["node", "node_modules/next/dist/bin/next", "start", "-p", "3000"]

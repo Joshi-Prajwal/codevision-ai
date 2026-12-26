@@ -9,6 +9,7 @@ from ai_helpers import KEY, build_world, explain_reply, post, use_model
 from conftest import sign_in, sql
 
 from app import providers, usage
+from app.config import settings
 from app.providers import Chain, Provider
 
 
@@ -97,6 +98,15 @@ def test_health_details_need_a_session_and_carry_no_secrets(client, monkeypatch)
     assert set(data["worker"]) == {"registered", "lastHeartbeatSeconds", "apiRunsScans"}
     text = json.dumps(data)
     assert "http" not in text and "localhost" not in text and "qwen" not in text and "local-key" not in text
+
+
+def test_health_details_say_where_scans_run(client, monkeypatch):
+    """The interface words its sandbox claims by this: only "available" may claim one."""
+    sign_in(client, "usage-sandbox")
+    for engine, docker, expected in (("auto", "ok", "available"), ("auto", "not installed", "not available"), ("builtin", "ok", "not used"), ("builtin", "not installed", "not used")):
+        monkeypatch.setattr(settings, "analysis_engine", engine)
+        monkeypatch.setattr(usage, "_docker", lambda state=docker: state)
+        assert client.get("/healthz/details").json()["engine"]["sandbox"] == expected, (engine, docker)
 
 
 def test_a_merge_adds_the_token_counts_together(client):
