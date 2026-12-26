@@ -2,6 +2,23 @@
 
 Notable changes to CodeVision.ai. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1]
+
+### Fixed
+
+- The finding card and the blame gutter's commit card stay open while the pointer is on them. They could close by themselves just after the pointer reached them.
+- The API container of the example deployment reports itself healthy. Its health check used a host name that the API refuses in production.
+
+### Changed
+
+- **Deploy to AWS** builds and pushes the two images only. Updating the server over SSH is a separate choice, off by default.
+- The web image runs on Node.js 24 instead of 20, without npm and development packages, and both images take the system's security updates when they are built.
+- Updated Python, npm and GitHub Actions packages, cryptography 51 among them.
+
+### Added
+
+- [deploy/UPDATE.md](deploy/UPDATE.md): how to update a running server, with a checked backup, and how to go back. It lists the settings an older server doesn't have yet.
+
 ## [1.0.0]
 
 The first public release.
@@ -32,4 +49,5 @@ The first public release.
 - Runs on Windows for development with one script (`dev.ps1`). An example single-server deployment is in `deploy/`.
 - Limits you should know about are in [docs/known-limits.md](docs/known-limits.md).
 
+[1.0.1]: https://github.com/Joshi-Prajwal/codevision-ai/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Joshi-Prajwal/codevision-ai/releases/tag/v1.0.0

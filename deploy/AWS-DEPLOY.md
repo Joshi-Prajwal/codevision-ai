@@ -22,6 +22,7 @@ Scans use the built-in analysis (`ANALYSIS_ENGINE=builtin`): the engines' own co
 | `Dockerfile.backend`, `Dockerfile.frontend` | The two images |
 | `build-and-push.ps1` | Builds and pushes the images from a Windows machine instead of GitHub Actions |
 | `.env.example` | The settings the server needs |
+| [`UPDATE.md`](UPDATE.md) | How to update a running server, and how to go back |
 
 ## 1. Prepare the account
 
@@ -65,20 +66,28 @@ In the repository, under Settings, Secrets and variables, Actions:
 | Kind | Name | Value |
 |---|---|---|
 | Variable | `DOMAIN` | your domain |
-| Variable | `AWS_USER` | the server's user, `ubuntu` by default |
-| Secret | `AWS_HOST` | the server's address |
-| Secret | `AWS_SSH_KEY` | the private key of the deploy key pair |
 
-Then run **Actions, Deploy to AWS, Run workflow**. In a fork, change `API_IMAGE` and `WEB_IMAGE` in the workflow to your own registry path.
+Then run **Actions, Deploy to AWS, Run workflow**. It builds both images, pushes them, and shows their digests. In a fork, change `API_IMAGE` and `WEB_IMAGE` in the
+workflow to your own registry path.
 
-The workflow connects to the server over SSH from one of GitHub's addresses. With SSH limited to your own address, which is the recommended setting, run the last
-step yourself on the server instead:
+Copy `docker-compose.aws.yml` and `Caddyfile` to `~/codevision` on the server, set `IMAGE_TAG` in `.env` to the full commit the images were built from, and start them there:
 
 ```bash
 cd ~/codevision
 docker compose --env-file .env -f docker-compose.aws.yml pull
 docker compose --env-file .env -f docker-compose.aws.yml up -d --remove-orphans
 ```
+
+To update a server that already runs, follow [UPDATE.md](UPDATE.md).
+
+The workflow can also do this last step over SSH: tick **Also update the server over SSH** when you run it. It is off by default, because it only works when the server accepts
+SSH from GitHub's addresses, and limiting SSH to your own address is the recommended setting. It needs these too, and it takes no backup:
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `AWS_USER` | the server's user, `ubuntu` by default |
+| Secret | `AWS_HOST` | the server's address |
+| Secret | `AWS_SSH_KEY` | the private key of the deploy key pair |
 
 ## 7. Check it
 
