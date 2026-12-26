@@ -9,7 +9,7 @@ httpx2==2.16.0  # the official anthropic SDK's HTTP library (its maintained fork
 anthropic==2.8.0  # Anthropic's own Messages API (app.anthropic_api)
 itsdangerous==2.2.0
 pydantic-settings==2.16.2
-cryptography==50.0.2
+cryptography==51.0.1
 redis==8.1.0
 rq==3.0.0
 pytest==9.2.0
