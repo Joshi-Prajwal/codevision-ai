@@ -12,7 +12,7 @@ import { statusMeta } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { clockTime } from "@/lib/format";
 import { isActive } from "@/lib/queue";
-import type { AiStatus, HealthDetails, PrivacyMode } from "@/lib/types";
+import type { AiStatus, HealthDetails, PrivacyMode, SandboxState } from "@/lib/types";
 import * as api from "@/services/api";
 import { useApp } from "@/store/app";
 import { useSharedFreshness } from "@/store/freshness";
@@ -80,8 +80,16 @@ function engineState(h: HealthDetails): { word: string; tone: "ok" | "warn" | "b
   if (h.engine?.killSwitch) return { word: "paused", tone: "warn", why: "it has been switched off on this server" };
   if (!h.worker.registered && !h.worker.apiRunsScans) return { word: "offline", tone: "bad", why: "no scan worker is running" };
   const sandbox = h.engine?.sandbox ?? (h.docker === "ok" ? "available" : "not available");
+  if (sandbox === "not used") return { word: "ready", tone: "ok", why: "the workers answer. Scans use the built-in analysis, so nothing is run or marked Validated" };
   if (sandbox !== "available") return { word: "limited", tone: "warn", why: "the sandbox isn't available, so nothing can be validated" };
   return { word: "ready", tone: "ok", why: "the workers and the sandbox answer" };
+}
+
+/** How a repository's code is kept safe here, in words that are true for where scans run. A sandbox is claimed only when there is one. */
+export function trustText(sandbox: SandboxState | null): { text: string; tip: string } {
+  if (sandbox === "available") return { text: "Sandbox isolated", tip: "Nothing from a repository runs on the server; analysis runs in isolated containers." };
+  if (sandbox) return { text: "Read-only analysis", tip: "Nothing from a repository is run: scans only read the code." };
+  return { text: "Untrusted code", tip: "Nothing from a repository runs on the server." };
 }
 
 export function aiText(ai: AiStatus | null): { text: string; tip: string; tone: "ok" | "warn" | "bad" | "dim" } {
@@ -125,7 +133,10 @@ export function StatusBar() {
   const loadAi = useCallback(() => (activeRepoId ? api.getAiStatus(activeRepoId) : Promise.reject(new Error("no repository"))), [activeRepoId]);
   const ai = usePolled<AiStatus>(loadAi, ide && Boolean(activeRepoId));
   useEffect(() => useApp.setState({ aiStatus: ai }), [ai]);
-  const health = usePolled<HealthDetails>(api.getHealthDetails, ide);
+  const health = usePolled<HealthDetails>(api.getHealthDetails, true);
+  const sandbox = health?.engine?.sandbox ?? null;
+  useEffect(() => useApp.setState({ sandbox }), [sandbox]);
+  const trust = trustText(sandbox);
 
   const mode: PrivacyMode = ai?.mode ?? repo?.privacyMode ?? "cloud";
   const aiNow = aiText(ai);
@@ -280,11 +291,11 @@ export function StatusBar() {
           </span>
         )}
         <Item
-          label="Nothing from a repository runs on the server; analysis runs in isolated containers. Click to read how untrusted code is handled."
+          label={`${trust.text}: ${trust.tip}${ide && activeRepoId ? " Click to read how untrusted code is handled." : ""}`}
           onClick={ide && activeRepoId ? () => setUntrustedOpen(true) : undefined}
         >
           <ShieldCheck size={12} className="text-success" aria-hidden />
-          <span className="max-sm:sr-only">Sandbox isolated</span>
+          <span className="max-sm:sr-only">{trust.text}</span>
         </Item>
       </span>
     </footer>

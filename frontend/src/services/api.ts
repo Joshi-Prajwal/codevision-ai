@@ -3592,7 +3592,8 @@ export async function getAiStatus(repoId: string): Promise<AiStatus> {
 export async function getHealthDetails(): Promise<HealthDetails> {
   if (live) return apiJson<HealthDetails>("/healthz/details");
   await delay(200);
-  return { database: "ok", redis: "ok", worker: { registered: 1, lastHeartbeatSeconds: 4, apiRunsScans: true }, docker: "ok", localModel: "not configured", engine: { killSwitch: false, sandbox: "available" }, sample: true };
+  const sandbox = mockLocalFlag === "no-sandbox" ? "not used" : mockLocalFlag === "sandbox-down" ? "not available" : "available";
+  return { database: "ok", redis: "ok", worker: { registered: 1, lastHeartbeatSeconds: 4, apiRunsScans: true }, docker: sandbox === "available" ? "ok" : "not installed", localModel: "not configured", engine: { killSwitch: false, sandbox }, sample: true };
 }
 
 export async function getAccount(): Promise<AccountInfo> {

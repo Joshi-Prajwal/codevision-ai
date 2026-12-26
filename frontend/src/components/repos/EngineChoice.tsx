@@ -4,8 +4,9 @@ import { useEffect, useId, useState } from "react";
 import { RotateCw } from "lucide-react";
 import { Button, Modal } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import type { Engine, PrivacyMode, Repo } from "@/lib/types";
+import type { Engine, PrivacyMode, Repo, SandboxState } from "@/lib/types";
 import * as api from "@/services/api";
+import { useApp } from "@/store/app";
 import { ModeChoice } from "./ModeChoice";
 
 /** The two choices a scan offers. Code Review always runs; Security is the expensive add-on. */
@@ -32,9 +33,17 @@ export function useScanOptions(open = true) {
   return options;
 }
 
-const CHOICES: { value: EngineSet; title: string; sub: string }[] = [
+/** What the Security choice adds, true for where scans run on this server (null: not known yet). */
+const securitySub = (sandbox: SandboxState | null) =>
+  sandbox === "available"
+    ? "Adds the security engine: a sandboxed agent that tries to prove issues"
+    : sandbox
+      ? "Adds a security review that only reads the code. Nothing is run or proven, so check what it suggests"
+      : "Adds the security engine: a closer look for vulnerabilities";
+
+const CHOICES: { value: EngineSet; title: string; sub?: string }[] = [
   { value: "review", title: "Code Review only", sub: "Bugs, structure and security smells, plus the deterministic rules" },
-  { value: "review+security", title: "Code Review + Security", sub: "Adds the security engine: a sandboxed agent that tries to prove issues" },
+  { value: "review+security", title: "Code Review + Security" },
 ];
 
 /** Security can't run in Local or Hybrid unless the local model can serve it: the choice is then Code Review only, and says why. */
@@ -43,6 +52,7 @@ export const securityBlocked = (options: api.ScanOptionsInfo | null, mode: Priva
 
 export function EngineChoice({ value, onChange, options, mode }: { value: EngineSet; onChange: (v: EngineSet) => void; options: api.ScanOptionsInfo | null; mode?: PrivacyMode | null }) {
   const name = useId();
+  const sandbox = useApp((s) => s.sandbox);
   const securityOff = securityBlocked(options, mode);
   const why = options?.securityEngine === false ? "Turned off on this server" : (options?.modes?.localSecurityNote ?? `Off in ${mode === "hybrid" ? "Hybrid" : "Local"} mode: the local model can't serve the security engine`);
   return (
@@ -65,14 +75,15 @@ export function EngineChoice({ value, onChange, options, mode }: { value: Engine
               <span className="flex min-w-0 flex-col gap-1.25">
                 <span className="text-body leading-none font-medium">{c.title}</span>
                 <span id={`${id}-d`} className="text-callout leading-tight text-dim">
-                  {disabled ? why : c.sub}
+                  {disabled ? why : (c.sub ?? securitySub(sandbox))}
                 </span>
               </span>
             </label>
           );
         })}
       </div>
-      {value === "review+security" && !securityOff && <p className="text-callout leading-snug text-dim">{options?.securityNote ?? api.SECURITY_NOTE}</p>}
+      {/* The note is about the security engine's large requests: the built-in analysis makes small ones. */}
+      {value === "review+security" && !securityOff && (sandbox === null || sandbox === "available") && <p className="text-callout leading-snug text-dim">{options?.securityNote ?? api.SECURITY_NOTE}</p>}
     </div>
   );
 }

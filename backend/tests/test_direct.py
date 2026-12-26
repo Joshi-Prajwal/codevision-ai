@@ -141,6 +141,55 @@ def test_an_unreadable_answer_is_asked_again_and_never_counted_as_reviewed(clien
     assert "asking again" in logs and "couldn't be read twice" in logs
 
 
+def test_after_two_unreadable_answers_each_file_is_asked_about_alone(client, no_docker, monkeypatch):
+    import httpx
+
+    from app import llm
+
+    rid, jid = no_docker
+    asked: list[list[str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        prompt = json.loads(request.content)["messages"][1]["content"]
+        paths = [p for p in ("src/app.py", "src/util.js") if f"=== FILE: {p} ===" in prompt]
+        asked.append(paths)
+        return httpx.Response(200, json={"choices": [{"message": {"content": ANSWER if paths == ["src/app.py"] else "Sorry, no."}}]})
+
+    use_model(monkeypatch, ANSWER)
+    monkeypatch.setattr(llm, "transport", httpx.MockTransport(handler))
+    pipeline.run_scan(jid)
+    both = ["src/app.py", "src/util.js"]
+    per_stage = [both, both, ["src/app.py"], ["src/util.js"]]  # twice together, then each file once
+    assert [sorted(a) for a in asked[:2]] == [both, both] and sorted(map(sorted, asked)) == sorted(per_stage * 2)
+    data = client.get(f"/repos/{rid}/findings").json()
+    assert [f for f in data["findings"] if f["engine"] == "security"]  # the readable file's finding is kept
+    assert data["review"]["reviewed"] == 1 and data["review"]["failed"] == 1
+    assert "src/util.js" in data["security"]["message"] and "src/app.py" not in data["security"]["message"]
+    assert "asking about each file alone" in logs_of(client, jid)
+
+
+def test_endpoints_gone_while_asking_file_by_file_leave_the_rest_unreached(tmp_path, monkeypatch):
+    import asyncio
+
+    root = write_repo(tmp_path)
+    paths = ["src/app.py", "src/util.js"]
+    answers = iter(["unreadable", "still unreadable", ANSWER])
+
+    async def ask(*_):
+        if (answer := next(answers, None)) is None:
+            raise direct.Unavailable("no endpoint")
+        return answer
+
+    async def quiet(*_):
+        pass
+
+    monkeypatch.setattr(direct, "_ask", ask)
+    monkeypatch.setattr(direct, "sizes", lambda access: (None, direct.BATCH_CHARS, direct.ANSWER_TOKENS))
+    result = asyncio.run(direct.analyse(root, "review", True, quiet, quiet, quiet, paths=paths))
+    assert (result["reviewed"], result["failed"], result["unreached"]) == (paths[:1], [], paths[1:])
+    assert result["stopped"] == "no endpoint" and len(result["drafts"]) == 1
+
+
 def test_analysis_engine_builtin_never_touches_docker(client, no_docker, monkeypatch):
     rid, jid = no_docker
     monkeypatch.setattr(settings, "analysis_engine", "builtin")

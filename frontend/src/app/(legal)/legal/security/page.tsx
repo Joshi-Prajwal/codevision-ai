@@ -24,7 +24,8 @@ export default function Page() {
           scan ends.
         </li>
         <li>
-          The code review engine runs in a resource-limited container with a read-only copy of the code and no network access except to the configured model endpoints. The security
+          A server can run the analysis in containers, or use the built-in analysis, which only reads the code and runs nothing from it. The workspace&apos;s status bar says which.
+          In containers, the code review engine runs in a resource-limited container with a read-only copy of the code and no network access except to the configured model endpoints. The security
           engine runs its checks, including any proof of concept, inside its own sandbox container, which is removed afterwards.
         </li>
         <li>

@@ -894,7 +894,7 @@ function AnalysisSection() {
         <Row id="engine-review" label="Code review" help="Bugs, code smells and maintainability — the review engine.">
           <Toggle id="engine-review" checked={engines.includes("review")} onChange={(v) => toggleEngine("review", v)} />
         </Row>
-        <Row id="engine-security" label="Security" help="Vulnerabilities, with proof-of-concept validation in the sandbox — the security engine.">
+        <Row id="engine-security" label="Security" help="Vulnerabilities — the security engine. Where the server has a sandbox, it also tries to prove them.">
           <Toggle id="engine-security" checked={engines.includes("security")} onChange={(v) => toggleEngine("security", v)} />
         </Row>
         <Row id="rule-pack" label="Deterministic rules" help="A small set of pattern rules (no model) that run after the engines on every scan. They cover only a few common patterns.">
@@ -1356,7 +1356,9 @@ function healthRows(h: HealthDetails): { name: string; tone: HealthTone; text: s
     { name: "Scan worker", ...worker },
     {
       name: "Docker (engine containers)",
-      ...(h.docker === "ok"
+      ...(h.engine?.sandbox === "not used"
+        ? { tone: "neutral" as const, text: "Not used: this server uses the built-in analysis" }
+        : h.docker === "ok"
         ? { tone: "success" as const, text: "Running" }
         : { tone: "warning" as const, text: h.docker === "not installed" ? "Not installed: the built-in analysis is used" : "Not running: the built-in analysis is used" }),
     },

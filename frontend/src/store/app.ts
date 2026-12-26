@@ -8,7 +8,7 @@ import { advanceQueue, isActive } from "@/lib/queue";
 import { errorInfo, type ApiErrorInfo } from "@/lib/errors";
 import { LAYOUT_DEFAULT } from "@/lib/layout";
 import type { HeadEvent } from "@/lib/types";
-import type { AiStatus, AppNotification, AuthProvider, Engine, PrivacyMode, Repo, ScanJob, ScanOptions, User } from "@/lib/types";
+import type { AiStatus, AppNotification, AuthProvider, Engine, PrivacyMode, Repo, SandboxState, ScanJob, ScanOptions, User } from "@/lib/types";
 
 export type PanelName = "sidebar" | "ai" | "bottom";
 /** What the left sidebar shows. */
@@ -62,6 +62,8 @@ interface AppState {
   /** The untrusted-code notice is open as a dialog (reached from the status bar's Sandbox item). */
   /** The assistant's availability as the status bar last read it (it polls; the top bar's trust chip shows the same). */
   aiStatus: AiStatus | null;
+  /** Where scans run on this server, as the status bar last read it. null: not known, and then no sandbox is claimed. */
+  sandbox: SandboxState | null;
   untrustedOpen: boolean;
   setUntrustedOpen: (open: boolean) => void;
   rescan: (repoId: string, full?: boolean, engines?: Engine[], mode?: { mode: PrivacyMode; cloudFallback: boolean }) => Promise<void>;
@@ -171,6 +173,7 @@ export const useApp = create<AppState>()((set, get) => ({
   tourOpen: false,
   setTourOpen: (open) => set({ tourOpen: open }),
   aiStatus: null,
+  sandbox: null,
   untrustedOpen: false,
   setUntrustedOpen: (open) => set({ untrustedOpen: open }),
   signIn: async (provider) => {

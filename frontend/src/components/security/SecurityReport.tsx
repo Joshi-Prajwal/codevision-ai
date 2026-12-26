@@ -346,7 +346,7 @@ function DisclosureDraft({ open, onClose, report, rows }: { open: boolean; onClo
     "",
     `Hello ${report.repo.owner} maintainers,`,
     "",
-    `While reviewing ${report.repo.fullName} at commit ${report.commit} (source code only, in an isolated sandbox — no deployed system was tested), I found ${rows.length} potential security ${rows.length === 1 ? "issue" : "issues"}. I'm reporting them privately so you can fix them before anything is public.`,
+    `While reviewing ${report.repo.fullName} at commit ${report.commit} (source code only — no deployed system was tested), I found ${rows.length} potential security ${rows.length === 1 ? "issue" : "issues"}. I'm reporting them privately so you can fix them before anything is public.`,
     "",
     ...rows.flatMap((r, i) => [
       `${i + 1}. ${r.finding.title} (${severityMeta[r.finding.severity].label}${r.finding.cvss !== undefined ? `, CVSS ${r.finding.cvss.toFixed(1)}` : ""}${r.finding.cwe ? `, ${r.finding.cwe}` : ""})`,

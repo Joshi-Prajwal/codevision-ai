@@ -197,24 +197,27 @@ async def health_details(_: User = Depends(current_user), db: AsyncSession = Dep
     except Exception:  # noqa: BLE001
         worker = {"registered": None, "lastHeartbeatSeconds": None, "apiRunsScans": settings.embedded_worker}
     local = await asyncio.to_thread(local_model.status)
+    docker = await asyncio.to_thread(_docker)
     return {
         "database": database,
         "redis": redis_state,
         "worker": worker,
-        "docker": await asyncio.to_thread(_docker),
+        "docker": docker,
         "localModel": {"connected": "available", "unreachable": "not detected"}.get(local["state"], "not configured"),
-        "engine": await _engine_health(),
+        "engine": await _engine_health(docker == "ok"),
     }
 
 
-async def _engine_health() -> dict:
+async def _engine_health(docker: bool) -> dict:
     """Each Worker's availability and the sandbox's state, for a signed-in user. Kinds only — never a provider or model.
+    "not used": ANALYSIS_ENGINE=builtin, where scans only read the code. The interface words its safety claims by this state.
     A public-repository Access is used for the check (it only decides which providers are eligible, not any name)."""
-    from app.engine import attacker, auditor, reviewer, sandbox
+    from app.engine import attacker, auditor, reviewer
 
     access = providers.Access(public=True)
     ctx = type("C", (), {"access": access})()
-    out: dict = {"killSwitch": settings.engine_kill_switch, "sandbox": "available" if await asyncio.to_thread(sandbox.docker_available) else "not available"}
+    sandbox = "not used" if settings.analysis_engine == "builtin" else "available" if docker else "not available"
+    out: dict = {"killSwitch": settings.engine_kill_switch, "sandbox": sandbox}
     for worker in (reviewer.ReviewerWorker(), attacker.AttackerWorker(), auditor.AuditorWorker()):
         try:
             avail = await worker.availability(ctx)  # type: ignore[arg-type]

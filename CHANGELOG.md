@@ -2,6 +2,18 @@
 
 Notable changes to CodeVision.ai. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- The scan dialog, the status bar and the notice about untrusted code no longer claim a sandbox where scans don't use one (`ANALYSIS_ENGINE=builtin`, or Docker not available). They say that the code is only read. The status bar no longer calls the engine limited on a server that is set to the built-in analysis.
+- The built-in analysis asks about each file alone when the answer for a group of files can't be read twice. One file that the model can't handle no longer costs the others.
+
+### Changed
+
+- The web container runs as an unprivileged user that can write to its cache only.
+- `deploy/.env.example` lists `SECURITY_ENGINE_ALLOWED_EMAILS`, `REVIEW_MAX_FILES` and `TRUSTED_PROXIES`.
+
 ## [1.0.1]
 
 ### Fixed
