@@ -50,6 +50,21 @@ test("the card stays open while the pointer moves onto it, and View details open
   await expect(item.getByRole("button", { name: "Suggest fix" })).toBeVisible();
 });
 
+test("the card stays open under the pointer when the editor re-renders the marker the pointer came from", async ({ page }) => {
+  await openRoutes(page);
+  await hoverMarker(page);
+  const tier = card(page).getByRole("button", { name: /AI suggestion: what this tier means/ });
+  const b = (await tier.boundingBox())!;
+  // What Monaco does whenever it draws a line again: new spans in the old ones' place. The old marker's pointerout never comes, so
+  // React reports no pointerenter on the card.
+  await page.locator(".view-line", { has: page.locator("[class*=cv-squiggle-]") }).first().evaluate((line) => line.replaceChildren(...[...line.childNodes].map((n) => n.cloneNode(true))));
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.waitForTimeout(700); // longer than every hide delay
+  await expect(card(page)).toBeVisible();
+  await page.mouse.move(b.x + 500, b.y + 250, { steps: 5 }); // and it still closes once the pointer leaves it
+  await expect(card(page)).toBeHidden();
+});
+
 test("View details clears a panel filter that would hide the finding", async ({ page }) => {
   await openRoutes(page);
   await page.getByRole("tab", { name: /^Findings/ }).click();
