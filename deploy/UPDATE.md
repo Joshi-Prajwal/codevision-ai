@@ -3,7 +3,7 @@
 For a server set up with [AWS-DEPLOY.md](AWS-DEPLOY.md). Run the commands on the server unless a step says otherwise. The site is down for about a minute, in steps 7 and 8.
 No command prints a secret: keep it that way when you paste output anywhere.
 
-**Read the changelog of the version first.** [What 1.0.1 changes on a server](#what-101-changes-on-a-server) is at the end.
+**Read the changelog of the version first.** What [1.0.2](#what-102-changes-on-a-server) and [1.0.1](#what-101-changes-on-a-server) change on a server is at the end.
 
 Start each session on the server with this. `dc` is used in every step:
 
@@ -69,7 +69,7 @@ You should see one line for `api` and one for `web`, each with a digest: note th
 ## 5. Get the new files and settings
 
 ```bash
-VERSION=v1.0.1
+VERSION=v1.0.2
 for f in docker-compose.aws.yml Caddyfile; do curl -fsSL -o "$f" "https://raw.githubusercontent.com/Joshi-Prajwal/codevision-ai/$VERSION/deploy/$f"; done
 ```
 
@@ -106,7 +106,7 @@ dc stop api worker
 dc run --rm migrate
 ```
 
-You should see one `Running upgrade` line for each new revision. If it fails, go to [Roll back](#roll-back): each revision is all or nothing.
+You should see one `Running upgrade` line for each new revision, and none if the version has no new one. If it fails, go to [Roll back](#roll-back): each revision is all or nothing.
 
 ## 8. Start
 
@@ -158,6 +158,15 @@ dc exec -T postgres pg_restore -U codevision -d codevision --exit-on-error < "$B
 ```
 
 Then continue from `cp compose.before-update.yml`.
+
+## What 1.0.2 changes on a server
+
+Coming from 1.0.1. From an older build, the next section applies too.
+
+- No new setting is needed. `deploy/.env.example` now explains three optional ones that existed before: `SECURITY_ENGINE_ALLOWED_EMAILS`, `REVIEW_MAX_FILES` and `TRUSTED_PROXIES`. Leave `REVIEW_MAX_FILES` out or give it a number: with an empty value the API doesn't start.
+- The database stays at revision `0035`. Step 7 prints no `Running upgrade` line, and going back to 1.0.1 needs no `alembic downgrade`.
+- The web container no longer runs as root. There is nothing to do for that.
+- Nobody has to sign in again. A scan that is running during the update is interrupted: start it again.
 
 ## What 1.0.1 changes on a server
 
