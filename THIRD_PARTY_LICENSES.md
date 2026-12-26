@@ -85,7 +85,7 @@ Development tools are left out: they don't ship.
 | [detect-node-es](https://www.npmjs.com/package/detect-node-es) | 1.1.0 | MIT |
 | [dompurify](https://www.npmjs.com/package/dompurify) | 3.5.2 | (MPL-2.0 OR Apache-2.0) |
 | [get-nonce](https://www.npmjs.com/package/get-nonce) | 1.0.1 | MIT |
-| [lucide-react](https://www.npmjs.com/package/lucide-react) | 1.71.0 | ISC |
+| [lucide-react](https://www.npmjs.com/package/lucide-react) | 1.95.0 | ISC |
 | [marked](https://www.npmjs.com/package/marked) | 14.0.0 | MIT |
 | [monaco-editor](https://www.npmjs.com/package/monaco-editor) | 0.58.0 | MIT |
 | [nanoid](https://www.npmjs.com/package/nanoid) | 3.3.19 | MIT |
@@ -96,7 +96,7 @@ Development tools are left out: they don't ship.
 | [react-dom](https://www.npmjs.com/package/react-dom) | 19.2.8 | MIT |
 | [react-remove-scroll](https://www.npmjs.com/package/react-remove-scroll) | 2.7.2 | MIT |
 | [react-remove-scroll-bar](https://www.npmjs.com/package/react-remove-scroll-bar) | 2.3.8 | MIT |
-| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels) | 4.13.3 | MIT |
+| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels) | 4.28.0 | MIT |
 | [react-style-singleton](https://www.npmjs.com/package/react-style-singleton) | 2.2.3 | MIT |
 | [scheduler](https://www.npmjs.com/package/scheduler) | 0.27.0 | MIT |
 | [semver](https://www.npmjs.com/package/semver) | 7.8.6 | ISC (platform-specific) |
@@ -107,7 +107,7 @@ Development tools are left out: they don't ship.
 | [tslib](https://www.npmjs.com/package/tslib) | 2.8.1 | 0BSD |
 | [use-callback-ref](https://www.npmjs.com/package/use-callback-ref) | 1.3.3 | MIT |
 | [use-sidecar](https://www.npmjs.com/package/use-sidecar) | 1.1.3 | MIT |
-| [zustand](https://www.npmjs.com/package/zustand) | 5.1.0 | MIT |
+| [zustand](https://www.npmjs.com/package/zustand) | 5.1.1 | MIT |
 
 ## API and worker (Python, 56 packages)
 
@@ -116,26 +116,26 @@ Development tools are left out: they don't ship.
 | [alembic](https://pypi.org/project/alembic) | 1.20.1 | MIT |
 | [annotated-doc](https://pypi.org/project/annotated-doc) | 0.0.5 | MIT |
 | [annotated-types](https://pypi.org/project/annotated-types) | 0.8.0 | MIT |
-| [anthropic](https://pypi.org/project/anthropic) | 2.8.0 | Apache-2.0 |
+| [anthropic](https://pypi.org/project/anthropic) | 2.25.0 | Apache-2.0 |
 | [anyio](https://pypi.org/project/anyio) | 4.16.0 | MIT |
 | [asyncpg](https://pypi.org/project/asyncpg) | 0.32.0 | Apache-2.0 |
-| [authlib](https://pypi.org/project/authlib) | 1.9.5 | BSD |
+| [authlib](https://pypi.org/project/authlib) | 1.10.0 | BSD-3-Clause |
 | [certifi](https://pypi.org/project/certifi) | 2026.10.23 | MPL-2.0 |
 | [cffi](https://pypi.org/project/cffi) | 2.1.1 | MIT-0 |
 | [charset-normalizer](https://pypi.org/project/charset-normalizer) | 3.5.2 | MIT |
 | [click](https://pypi.org/project/click) | 8.5.0 | BSD-3-Clause |
 | [colorama](https://pypi.org/project/colorama) | 0.4.6 | BSD |
 | [croniter](https://pypi.org/project/croniter) | 6.2.4 | MIT |
-| [cryptography](https://pypi.org/project/cryptography) | 50.0.2 | Apache-2.0 OR BSD-3-Clause |
+| [cryptography](https://pypi.org/project/cryptography) | 51.0.1 | Apache-2.0 OR BSD-3-Clause |
 | [docstring-parser](https://pypi.org/project/docstring-parser) | 0.18.0 | MIT |
-| [fastapi](https://pypi.org/project/fastapi) | 0.141.1 | MIT |
+| [fastapi](https://pypi.org/project/fastapi) | 0.168.4 | MIT |
 | [greenlet](https://pypi.org/project/greenlet) | 3.5.6 | MIT AND PSF-2.0 |
 | [h11](https://pypi.org/project/h11) | 0.16.0 | MIT |
 | [httpcore](https://pypi.org/project/httpcore) | 1.0.9 | BSD-3-Clause |
-| [httpcore2](https://pypi.org/project/httpcore2) | 2.16.0 | BSD-3-Clause |
+| [httpcore2](https://pypi.org/project/httpcore2) | 2.18.1 | BSD-3-Clause |
 | [httptools](https://pypi.org/project/httptools) | 0.9.0 | MIT |
-| [httpx](https://pypi.org/project/httpx) | 0.28.1 | BSD |
-| [httpx2](https://pypi.org/project/httpx2) | 2.16.0 | BSD-3-Clause |
+| [httpx](https://pypi.org/project/httpx) | 0.29.0 | BSD-3-Clause |
+| [httpx2](https://pypi.org/project/httpx2) | 2.18.1 | BSD-3-Clause |
 | [idna](https://pypi.org/project/idna) | 3.20 | BSD-3-Clause |
 | [iniconfig](https://pypi.org/project/iniconfig) | 2.3.1 | MIT |
 | [itsdangerous](https://pypi.org/project/itsdangerous) | 2.2.0 | BSD |
@@ -150,22 +150,22 @@ Development tools are left out: they don't ship.
 | [pycparser](https://pypi.org/project/pycparser) | 3.12 | BSD-3-Clause |
 | [pydantic](https://pypi.org/project/pydantic) | 2.14.3 | MIT |
 | [pydantic-core](https://pypi.org/project/pydantic-core) | 2.50.4 | MIT |
-| [pydantic-settings](https://pypi.org/project/pydantic-settings) | 2.16.2 | MIT |
+| [pydantic-settings](https://pypi.org/project/pydantic-settings) | 2.16.4 | MIT |
 | [pygments](https://pypi.org/project/pygments) | 2.21.0 | BSD-2-Clause |
 | [pytest](https://pypi.org/project/pytest) | 9.2.0 | MIT |
 | [python-dateutil](https://pypi.org/project/python-dateutil) | 4.0.0 | BSD-3-Clause |
 | [python-dotenv](https://pypi.org/project/python-dotenv) | 1.2.4 | BSD-3-Clause |
 | [pyyaml](https://pypi.org/project/pyyaml) | 6.0.3 | MIT |
-| [redis](https://pypi.org/project/redis) | 8.1.0 | MIT |
-| [reportlab](https://pypi.org/project/reportlab) | 5.1.0 | BSD |
-| [rq](https://pypi.org/project/rq) | 3.0.0 | BSD-2-Clause |
+| [redis](https://pypi.org/project/redis) | 8.2.1 | MIT |
+| [reportlab](https://pypi.org/project/reportlab) | 5.2.0 | BSD |
+| [rq](https://pypi.org/project/rq) | 3.1.0 | BSD-2-Clause |
 | [sniffio](https://pypi.org/project/sniffio) | 1.3.1 | MIT OR Apache-2.0 |
-| [sqlalchemy](https://pypi.org/project/sqlalchemy) | 2.1.8 | MIT |
+| [sqlalchemy](https://pypi.org/project/sqlalchemy) | 2.1.10 | MIT |
 | [starlette](https://pypi.org/project/starlette) | 1.10.0 | BSD-3-Clause |
 | [truststore](https://pypi.org/project/truststore) | 0.10.5 | MIT |
 | [typing-extensions](https://pypi.org/project/typing-extensions) | 4.16.0 | PSF-2.0 |
 | [typing-inspection](https://pypi.org/project/typing-inspection) | 0.4.5 | MIT |
 | [tzdata](https://pypi.org/project/tzdata) | 2026.6 | Apache-2.0 |
-| [uvicorn](https://pypi.org/project/uvicorn) | 0.54.0 | BSD-3-Clause |
+| [uvicorn](https://pypi.org/project/uvicorn) | 0.58.0 | BSD-3-Clause |
 | [watchfiles](https://pypi.org/project/watchfiles) | 1.3.0 | MIT |
 | [websockets](https://pypi.org/project/websockets) | 17.4 | BSD-3-Clause |

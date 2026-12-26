@@ -17,6 +17,8 @@ for (const theme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: /^Change the shortcut for Toggle AI panel/ }).click();
       await page.addScriptTag({ content: axeSource });
       await page.getByRole("dialog").getByRole("textbox").focus();
+      // The dialog fades in for 280 ms, and everything in it is paler until then (4.35:1 at 95 %). This test is about the button alone.
+      await page.getByRole("dialog").evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
       const save = page.getByRole("dialog").getByRole("button", { name: "Save", exact: true });
       await expect(save).toBeDisabled(); // nothing pressed yet
       const out = await page.evaluate(async () => {
